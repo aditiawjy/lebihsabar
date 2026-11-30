@@ -29,10 +29,13 @@
     const fragment = document.createDocumentFragment();
     for (const match of matches) {
       const row = document.createElement('tr');
-      for (const value of [match.time.slice(11,16), clean(match.league), clean(match.home)+' vs '+clean(match.away), match.ht || '—', match.ft]) {
-        const cell = document.createElement('td'); cell.textContent = value; row.append(cell);
+      const h2hLink = window.SabarajaRecentMeetings.createMatchLink(match.home, match.away, match.league || '', match.ht || '');
+      for (const [idx, value] of [match.time.slice(11,16), clean(match.league), null, match.ht || '—', match.ft].entries()) {
+        const cell = document.createElement('td');
+        if (idx === 2) cell.append(h2hLink); else cell.textContent = value;
+        row.append(cell);
       }
-      window.SabarajaRecentMeetings.append(row.cells[2], match.h2hProfile, match.recentMeetings || [], match.home);
+      window.SabarajaRecentMeetings.append(row.cells[2], match.h2hProfile, match.recentMeetings || [], match.home, h2hLink.href);
       fragment.append(row);
     }
     if (!matches.length) {

@@ -10,7 +10,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-ORIGIN = 'https://msports.m88.com'
+ORIGIN = 'https://msports.m88m8idtop.com'
+ALLOWED_ORIGINS = (ORIGIN, 'https://msports.m88.com')
 CONFIG = Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'Sabaraja' / 'msports-session.bin'
 
 
@@ -38,9 +39,11 @@ def protect_local(data, decrypt=False):
 
 def import_curl(path, config_path=CONFIG):
     # Parse text only. Never execute a pasted command.
-    source = path.read_text(encoding='utf-8-sig').replace('^', '')
+    raw = path.read_text(encoding='utf-8-sig')
+    raw = re.sub(r'\^\r?\n', '\n', raw)
+    source = re.sub(r'\^(.)', r'\1', raw)
     url = re.search(r'https://[^"\s]+/match', source)
-    if not url or not url[0].startswith(ORIGIN + '/api/v1/report/result/'):
+    if not url or not any(url[0].startswith(origin + '/api/v1/report/result/') for origin in ALLOWED_ORIGINS):
         raise ValueError('File bukan request Results MSports yang didukung.')
     headers = dict(re.findall(r'(?:--header|-H)\s+"([^:"]+):\s*((?:\\.|[^"\r\n])*)"', source))
     headers = {k: v.replace('\\"', '"') for k, v in headers.items()}
@@ -87,7 +90,7 @@ def fetch_results(payload, environ=None, opener=urlopen, config=None):
     if token.lower().startswith('bearer '):
         token = token[7:]
     url = config['url'] if config else f'{ORIGIN}/api/v1/report/result/{opcode}/{session}/match'
-    if not url.startswith(ORIGIN + '/api/v1/report/result/') or not url.endswith('/match'):
+    if not any(url.startswith(origin + '/api/v1/report/result/') for origin in ALLOWED_ORIGINS) or not url.endswith('/match'):
         raise ValueError('Alamat Results tidak valid.')
     headers = config['headers'] if config else {'Authorization': 'Bearer ' + token,
                  'Content-Type': 'application/json', 'Accept': 'application/json',

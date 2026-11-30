@@ -118,6 +118,7 @@ foreach ($merged as $match) {
     }
     $rows[] = [
         'h2h'=>$h2h,
+        'league'=>trim((string)($match['event_name'] ?? '')),
         'time'=>$time->format('c'),
         'home'=>trim(preg_replace('/\s*\(V\)/i', '', $match['home_name'] ?? '')),
         'away'=>trim(preg_replace('/\s*\(V\)/i', '', $match['away_name'] ?? '')),

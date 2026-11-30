@@ -161,7 +161,11 @@
 #pattern-results-host .results-vietnam-card{margin-top:24px}
 #pattern-results-host .pattern-results-grid{align-items:start}
 @media(max-width:1200px){#pattern-results-host .pattern-results-grid{grid-template-columns:minmax(0,1fr)}}
+#pattern-results-host .result-match-link{color:inherit;text-decoration:none;font-weight:500}
+#pattern-results-host .result-match-link:hover,#pattern-results-host .result-match-link:focus-visible{color:#1d4ed8;text-decoration:underline}
 #pattern-results-host .result-recent-meetings{margin:7px 0 0;padding:6px 0 0;border-top:1px solid #dbe5f1;text-align:left;white-space:normal;font-size:12px;line-height:1.55;color:#475569}
+#pattern-results-host a.result-h2h-link{display:block;text-decoration:none;cursor:pointer}
+#pattern-results-host a.result-h2h-link:hover,#pattern-results-host a.result-h2h-link:focus-visible{color:#1d4ed8;text-decoration:underline}
 #pattern-results-host .result-recent-meetings strong{display:block;font-size:12px;font-weight:600;color:#334155}
 #pattern-results-host .result-recent-meetings ol{list-style:none;margin:3px 0 0;padding:0}
 #pattern-results-host .result-recent-meetings li+li{margin-top:5px}

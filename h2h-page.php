@@ -1,6 +1,6 @@
 <?php
 $escape = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
-$clean = static fn($v) => trim(preg_replace('/\s+/', ' ', preg_replace('/\s*\(V\)/i', '', (string)$v)));
+$clean = static fn($v) => trim(preg_replace('/\s+/', ' ', preg_replace('/\s*(?:\(V\)|\[V\])/i', '', (string)$v)));
 $key = static fn($v) => strtolower($clean($v));
 $home = trim((string)($_GET['home'] ?? '')); $away = trim((string)($_GET['away'] ?? ''));
 $league = trim((string)($_GET['league'] ?? ''));

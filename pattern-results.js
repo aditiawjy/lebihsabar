@@ -290,15 +290,18 @@
             state.textContent = phaseLabel;
             time.append(state);
             const teams = row.insertCell();
-            teams.append(document.createTextNode(match.home + ' vs ' + match.away));
-            window.SabarajaRecentMeetings.append(teams, match.h2h?.profile, match.h2h?.recentMeetings || [], match.home);
+            const firstHalf = /^1H\b/i.test(match.live?.status || '');
+            const htValue = match.live ? (firstHalf ? '' : match.live.ht || match.ht || '') : match.ht || '';
+            const h2hLeague = data.extraCard ? '' : (match.league || '');
+            const h2hLink = window.SabarajaRecentMeetings.createMatchLink(match.home, match.away, h2hLeague, htValue);
+            teams.append(h2hLink);
+            window.SabarajaRecentMeetings.append(teams, match.h2h?.profile, match.h2h?.recentMeetings || [], match.home, h2hLink.href);
             window.SabarajaLiveResults.appendMarkets(teams, match.live);
             if (match.live && !match.live.kickoffMatched) {
               const hint = document.createElement('small'); hint.className = 'result-live-hint';
               hint.textContent = 'Kickoff belum cocok dengan API'; teams.append(hint);
             }
-            const firstHalf = /^1H\b/i.test(match.live?.status || '');
-            row.insertCell().textContent = match.live ? (firstHalf ? '—' : match.live.ht || match.ht || '—') : match.ht || '—';
+            row.insertCell().textContent = htValue || '—';
             const score = row.insertCell(); score.textContent = match.live?.score || match.ft || '—';
             if (match.live) score.title = 'Skor berjalan' + (match.live.fresh ? '' : ' · data lama');
           }

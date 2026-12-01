@@ -26,12 +26,6 @@ $pages = [
         'include' => 'h2h-page.php',
         'icon' => 'M17 20h5v-2a4 4 0 00-5-3.87M7 20H2v-2a4 4 0 015-3.87M12 12a4 4 0 100-8 4 4 0 000 8zM8 20v-1a4 4 0 018 0v1H8z',
     ],
-    'team-zero' => [
-        'title' => 'Rekor Tim Harian',
-        'nav' => 'Rekor Tim Harian',
-        'include' => 'team-zero.php',
-        'icon' => 'M8 21h8m-4-4v4M7 4h10v6a5 5 0 01-10 0V4zM7 6H4v3a4 4 0 004 4m9-7h3v3a4 4 0 01-4 4',
-    ],
     'league-over15' => [
         'title' => 'Statistik Liga Over 1.5',
         'nav' => 'Statistik Liga',
@@ -43,12 +37,6 @@ $pages = [
         'nav' => 'Rangkaian U1.5',
         'include' => 'streak-analysis.php',
         'icon' => 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6',
-    ],
-    'odds-research' => [
-        'title' => 'Goal Log & Riset Odds',
-        'nav' => 'Riset Odds',
-        'include' => 'odds-research.php',
-        'icon' => 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
     ],
 ];
 

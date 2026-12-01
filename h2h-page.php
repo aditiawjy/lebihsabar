@@ -21,11 +21,10 @@ else {
         if (empty($r['league'])) continue;
         $leagues[$r['league']] = $r['league'];
         if ($home === '' || $away === '' || ($league !== '' && $league !== $r['league'])) continue;
-        if (!(($key($h) === $key($home) && $key($a) === $key($away)) || ($key($h) === $key($away) && $key($a) === $key($home)))) continue;
+        if ($key($h) !== $key($home) || $key($a) !== $key($away)) continue;
         if ($htRequested) {
             if (!$htValid || !ctype_digit((string)($r['fh_home'] ?? '')) || !ctype_digit((string)($r['fh_away'] ?? ''))) continue;
-            $sameOrder = $key($h) === $key($home);
-            if ((int)($sameOrder ? $r['fh_home'] : $r['fh_away']) !== (int)$htHome || (int)($sameOrder ? $r['fh_away'] : $r['fh_home']) !== (int)$htAway) continue;
+            if ((int)$r['fh_home'] !== (int)$htHome || (int)$r['fh_away'] !== (int)$htAway) continue;
         }
         $id = implode('|', [$r['league'], $r['match_time'], $key($h), $key($a)]);
         if (isset($seen[$id])) continue;
@@ -52,7 +51,7 @@ $secondHalfOver = count(array_filter($validSecondHalf, static fn($r) => (int)$r[
 .h2h-page{max-width:1100px;margin:auto;color:#1e293b}.h2h-intro{margin-bottom:24px}.h2h-intro h2{font-size:clamp(1.4rem,3vw,2rem);font-weight:700;letter-spacing:-.03em}.h2h-intro p{color:#64748b;margin-top:6px;font-size:.9rem}.h2h-form{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.h2h-field label{display:block;font-size:.8rem;font-weight:600;margin-bottom:6px}.h2h-field input,.h2h-field select{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;background:#fff;font-size:.9rem}.h2h-actions{display:flex;align-items:end;gap:10px}.h2h-actions button{background:#2563eb;color:white;border-radius:8px;padding:11px 20px;font-weight:600}.h2h-actions a{color:#475569;padding:10px}.h2h-summary{display:flex;gap:28px;flex-wrap:wrap;margin:24px 0 15px}.h2h-summary strong{display:block;font-size:1.35rem;color:#0f172a}.h2h-summary span{font-size:.78rem;color:#64748b}.h2h-table-wrap{overflow-x:auto;background:white;border:1px solid #e2e8f0;border-radius:12px}.h2h-table{width:100%;border-collapse:collapse;font-size:.83rem;text-align:left;min-width:700px}.h2h-table th{background:#f8fafc;color:#64748b;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}.h2h-table th,.h2h-table td{padding:12px 14px;border-bottom:1px solid #e2e8f0}.h2h-table tr:last-child td{border-bottom:0}.h2h-score{font-weight:700;white-space:nowrap}.h2h-message{margin-top:24px;padding:18px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;color:#475569;font-size:.9rem}@media(max-width:640px){.h2h-form{grid-template-columns:1fr;padding:16px}.h2h-summary{gap:18px}.h2h-actions button{flex:1}}
 </style>
 <section class="h2h-page">
- <div class="h2h-intro"><h2>Head to Head</h2><p>Temukan riwayat pertemuan kedua tim dari matches.csv. Kandang dan tandang digabung.</p></div>
+ <div class="h2h-intro"><h2>Head to Head</h2><p>Temukan riwayat pertemuan kedua tim dari matches.csv sesuai posisi kandang (home) dan tandang (away).</p></div>
  <form class="h2h-form" method="get"><input type="hidden" name="page" value="h2h">
   <div class="h2h-field"><label for="h2h-home">Tim home</label><input id="h2h-home" name="home" list="h2h-teams" value="<?= $escape($home) ?>" placeholder="Contoh: Czech Republic" required autocomplete="off"></div>
   <div class="h2h-field"><label for="h2h-away">Tim away</label><input id="h2h-away" name="away" list="h2h-teams" value="<?= $escape($away) ?>" placeholder="Contoh: Netherlands" required autocomplete="off"></div>

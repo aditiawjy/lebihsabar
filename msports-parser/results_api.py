@@ -96,20 +96,26 @@ def fetch_results(payload, environ=None, opener=urlopen, config=None):
                  'Content-Type': 'application/json', 'Accept': 'application/json',
                  'Origin': ORIGIN, 'Referer': ORIGIN + '/app/v2/index.html'}
     body = json.dumps(payload).encode('utf-8')
-    request = Request(url, data=body, method='POST', headers=headers)
-    try:
-        with opener(request, timeout=30) as response:
-            result = json.load(response)
-    except HTTPError as error:
-        # Never print the request URL: it contains the session identifier.
-        if error.code in (401, 403):
-            raise ValueError(f'API menolak sesi (HTTP {error.code}); perbarui sesi login.') from None
-        else:
-            raise ValueError(f'API mengembalikan HTTP {error.code}.') from None
-    except (URLError, TimeoutError):
-        raise ValueError('Koneksi ke API Results gagal atau timeout.') from None
-    except (ValueError, UnicodeError):
-        raise ValueError('Respons API bukan JSON yang valid.') from None
+    for attempt in range(2):
+        request = Request(url, data=body, method='POST', headers=headers)
+        try:
+            with opener(request, timeout=20) as response:
+                result = json.load(response)
+            break
+        except HTTPError as error:
+            # Never print the request URL: it contains the session identifier.
+            if error.code in (401, 403):
+                raise ValueError(f'API menolak sesi (HTTP {error.code}); perbarui sesi login.') from None
+            else:
+                raise ValueError(f'API mengembalikan HTTP {error.code}.') from None
+        except (URLError, TimeoutError):
+            if attempt == 0:
+                import time as _time
+                _time.sleep(0.5)
+                continue
+            raise ValueError('Koneksi ke API Results gagal atau timeout.') from None
+        except (ValueError, UnicodeError):
+            raise ValueError('Respons API bukan JSON yang valid.') from None
     if not isinstance(result, dict) or str(result.get('status')) != '1':
         raise ValueError('API belum mengembalikan hasil sukses (status bukan 1).')
     if not isinstance(result.get('data'), list):
@@ -122,10 +128,15 @@ ENABLED_RESULT_LEAGUES = (10026214, 10031403, 10026211, 10031619, 10031501, 1003
 
 
 def fetch_enabled_results(payload, config=None, fetcher=fetch_results):
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=min(4, len(ENABLED_RESULT_LEAGUES))) as pool:
+        results = list(pool.map(
+            lambda league_id: (league_id, fetcher({**payload, 'league_id': league_id}, config=config)),
+            ENABLED_RESULT_LEAGUES,
+        ))
     combined = None
     rows = []
-    for league_id in ENABLED_RESULT_LEAGUES:
-        result = fetcher({**payload, 'league_id': league_id}, config=config)
+    for league_id, result in results:
         if combined is None:
             combined = {**result, 'data': rows}
         rows.extend(row for row in result['data'] if str(row.get('events')) == str(league_id))

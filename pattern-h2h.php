@@ -1,100 +1,188 @@
 <?php
 function patternH2hKey($home, $away) {
-    $teams = array_map(static fn($name) => strtolower(trim(preg_replace('/\s+/', ' ', preg_replace('/\s*\(V\)/i', '', $name)))), [$home,$away]);
+    $teams = array_map(static fn($name) => strtolower(trim(preg_replace('/\s+/', ' ', preg_replace('/\s*\(V\)/i', '', $name)))), [$home, $away]);
     sort($teams, SORT_STRING);
     return implode('|', $teams);
 }
+
+function patternH2hDecodeMeeting(string $encoded): array {
+    $parts = explode('|', $encoded);
+    $ftHome = (int)($parts[3] ?? 0);
+    $ftAway = (int)($parts[4] ?? 0);
+    $htHome = ($parts[5] ?? '') === '' ? null : (int)$parts[5];
+    $htAway = ($parts[6] ?? '') === '' ? null : (int)$parts[6];
+    return [
+        'time' => $parts[0] ?? '',
+        'home' => $parts[1] ?? '',
+        'away' => $parts[2] ?? '',
+        'ft' => $ftHome . '–' . $ftAway,
+        'totalGoals' => $ftHome + $ftAway,
+        'htHome' => $htHome,
+        'htAway' => $htAway,
+    ];
+}
+
 function patternH2hRecentBefore(array $stats, string $before, int $limit = 2): array {
     $byTime = [];
-    foreach ($stats['meetings'] ?? [] as $meeting) {
-        $time = $meeting['time'] ?? '';
+    foreach ($stats['m'] ?? [] as $encoded) {
+        $sep = strpos($encoded, '|');
+        if ($sep === false) continue;
+        $time = substr($encoded, 0, $sep);
         if ($time === '' || $time >= $before) continue;
-        if (isset($byTime[$time]) && $byTime[$time]['totalGoals'] !== ($meeting['totalGoals'] ?? null)) {
+        $meeting = patternH2hDecodeMeeting($encoded);
+        if (isset($byTime[$time]) && $byTime[$time]['totalGoals'] !== $meeting['totalGoals']) {
             // Conflicting duplicates cannot establish a reliable result.
             $byTime[$time]['totalGoals'] = null;
             $byTime[$time]['ft'] = 'hasil berbeda';
-        } elseif (!isset($byTime[$time])) $byTime[$time] = $meeting;
+        } elseif (!isset($byTime[$time])) {
+            $byTime[$time] = $meeting;
+        }
     }
     krsort($byTime, SORT_STRING);
     return array_slice(array_values($byTime), 0, $limit);
 }
+
 function patternH2hStats() {
-    $file = __DIR__.'/matches.csv';
-    $cache = sys_get_temp_dir().'/sabaraja-h2h-'.md5(__DIR__).'.json';
+    $file = __DIR__ . '/matches.csv';
+    $cache = sys_get_temp_dir() . '/sabaraja-h2h-' . md5(__DIR__) . '.json';
     clearstatcache(true, $file);
-    $version = '8:'.filemtime($file).':'.filesize($file);
+    $version = '9:' . filemtime($file) . ':' . filesize($file);
     $stored = is_file($cache) ? json_decode(file_get_contents($cache), true) : null;
-    if (($stored['version'] ?? null) === $version) return $stored['stats'];
-    $stats = []; $seen = [];
-    $handle = @fopen($file,'r');
+    if (($stored['version'] ?? null) === $version) {
+        return $stored['stats'];
+    }
+    unset($stored);
+
+    $handle = @fopen($file, 'r');
     if (!$handle) return [];
-    if (!flock($handle, LOCK_SH)) { fclose($handle); return []; }
-    $header = fgetcsv($handle); $header[0] = ltrim($header[0], "\xEF\xBB\xBF");
+    if (!flock($handle, LOCK_SH)) {
+        fclose($handle);
+        return [];
+    }
+
+    $header = fgetcsv($handle);
+    if (!$header) {
+        flock($handle, LOCK_UN);
+        fclose($handle);
+        return [];
+    }
+    $header[0] = ltrim($header[0], "\xEF\xBB\xBF");
+    $col = array_flip($header);
+    $iTime = $col['match_time'] ?? null;
+    $iHome = $col['home_team'] ?? null;
+    $iAway = $col['away_team'] ?? null;
+    $iLeague = $col['league'] ?? null;
+    $iFhHome = $col['fh_home'] ?? null;
+    $iFhAway = $col['fh_away'] ?? null;
+    $iFtHome = $col['ft_home'] ?? null;
+    $iFtAway = $col['ft_away'] ?? null;
+    $iOffset = $col['source_utc_offset'] ?? null;
+    if ($iTime === null || $iHome === null || $iAway === null || $iLeague === null || $iFtHome === null || $iFtAway === null) {
+        flock($handle, LOCK_UN);
+        fclose($handle);
+        return [];
+    }
+
+    $colCount = count($header);
+    $zone = new DateTimeZone('Asia/Singapore');
+    $stats = [];
+    $seen = [];
+
     while (($values = fgetcsv($handle)) !== false) {
-        if (count($values) !== count($header)) continue;
-        $row = array_combine($header,$values);
-        if (!ctype_digit($row['ft_home']) || !ctype_digit($row['ft_away'])) continue;
-        $identity = implode('|',[$row['league'],$row['match_time'],$row['home_team'],$row['away_team']]);
+        if (count($values) !== $colCount) continue;
+        $ftHomeStr = $values[$iFtHome];
+        $ftAwayStr = $values[$iFtAway];
+        if (!ctype_digit($ftHomeStr) || !ctype_digit($ftAwayStr)) continue;
+
+        $rawTime = $values[$iTime];
+        if ($rawTime === '' || !preg_match('/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})?$/D', $rawTime)) continue;
+
+        $league = $values[$iLeague];
+        $homeRaw = $values[$iHome];
+        $awayRaw = $values[$iAway];
+        $identity = $league . '|' . $rawTime . '|' . $homeRaw . '|' . $awayRaw;
         if (isset($seen[$identity])) continue;
         $seen[$identity] = true;
-        $key = $row['league'].'|'.patternH2hKey($row['home_team'],$row['away_team']);
-        if (!isset($stats[$key])) $stats[$key] = ['total'=>0,'over'=>0,'over05'=>0,'markets'=>[]];
-        $stats[$key]['total']++;
-        $ft = (int)$row['ft_home']+(int)$row['ft_away'];
-        $meetingTime = null;
-        if (!empty($row['match_time']) && preg_match('/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})?$/D', $row['match_time'])) {
-            try {
-                $offset = $row['source_utc_offset'] ?? '';
-                $rawTime = $row['match_time'];
-                if (preg_match('/^[+-]\d{2}:\d{2}$/D',$offset) && preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/D',$rawTime)) $rawTime .= $offset;
-                $zone = new DateTimeZone('Asia/Singapore');
-                $meetingTime = (new DateTimeImmutable($rawTime,$zone))->setTimezone($zone)->format('c');
-                $validHt = ctype_digit($row['fh_home']) && ctype_digit($row['fh_away']) && (int)$row['fh_home'] <= (int)$row['ft_home'] && (int)$row['fh_away'] <= (int)$row['ft_away'];
-                $stats[$key]['meetings'][] = ['time'=>$meetingTime,'home'=>trim(preg_replace('/\s*\(V\)/i','',$row['home_team'])),'away'=>trim(preg_replace('/\s*\(V\)/i','',$row['away_team'])),'ft'=>$row['ft_home'].'–'.$row['ft_away'],'totalGoals'=>$ft,'htHome'=>$validHt ? (int)$row['fh_home'] : null,'htAway'=>$validHt ? (int)$row['fh_away'] : null];
-            } catch (Exception $e) { /* A row without a valid date cannot be the last meeting. */ }
+
+        $offset = $iOffset !== null ? ($values[$iOffset] ?? '') : '';
+        $parseTime = $rawTime;
+        if ($offset !== '' && preg_match('/^[+-]\d{2}:\d{2}$/D', $offset) && strlen($parseTime) === 19) {
+            $parseTime .= $offset;
         }
-        $values = ['FT'=>$ft];
-        if (ctype_digit($row['fh_home']) && ctype_digit($row['fh_away']) && (int)$row['fh_home'] <= (int)$row['ft_home'] && (int)$row['fh_away'] <= (int)$row['ft_away']) {
-            $ht = (int)$row['fh_home']+(int)$row['fh_away'];
-            $values['HT']=$ht; $values['2H']=$ft-$ht;
+        try {
+            $meetingTime = (new DateTimeImmutable($parseTime, $zone))->setTimezone($zone)->format('c');
+        } catch (Exception $e) {
+            continue;
         }
-        foreach ($values as $period=>$goals) foreach ($period === 'FT' ? [0.5,1.5,3.5,4.5,5.5] : [0.5] as $line) {
-            foreach ($period === 'FT' && $line >= 3.5 ? ['O','U'] : ['O'] as $side) {
-                $market = $period.' '.$side.$line;
-                if (!isset($stats[$key]['markets'][$market])) $stats[$key]['markets'][$market]=['total'=>0,'wins'=>0,'period'=>$period,'side'=>$side,'line'=>$line];
-                $stats[$key]['markets'][$market]['total']++;
-                if ($side === 'O' ? $goals > $line : $goals < $line) $stats[$key]['markets'][$market]['wins']++;
-                if ($meetingTime !== null) {
-                    $day = substr($meetingTime,0,10);
-                    $entry =& $stats[$key]['markets'][$market];
-                    $entry['firstDate'] = min($entry['firstDate'] ?? $day, $day);
-                    $entry['lastDate'] = max($entry['lastDate'] ?? $day, $day);
-                    unset($entry);
-                } else {
-                    $stats[$key]['markets'][$market]['undated'] = ($stats[$key]['markets'][$market]['undated'] ?? 0) + 1;
-                }
-            }
-        }
-        if ((int)$row['ft_home']+(int)$row['ft_away'] >= 1) $stats[$key]['over05']++;
-        if ((int)$row['ft_home']+(int)$row['ft_away'] >= 2) $stats[$key]['over']++;
+
+        $ftH = (int)$ftHomeStr;
+        $ftA = (int)$ftAwayStr;
+        $fhHomeStr = $iFhHome !== null ? $values[$iFhHome] : '';
+        $fhAwayStr = $iFhAway !== null ? $values[$iFhAway] : '';
+        $validHt = ctype_digit($fhHomeStr) && ctype_digit($fhAwayStr) && (int)$fhHomeStr <= $ftH && (int)$fhAwayStr <= $ftA;
+
+        $homeClean = str_replace('|', ' ', trim((string)preg_replace('/\s*\(V\)/i', '', $homeRaw)));
+        $awayClean = str_replace('|', ' ', trim((string)preg_replace('/\s*\(V\)/i', '', $awayRaw)));
+        $key = $league . '|' . patternH2hKey($homeRaw, $awayRaw);
+
+        $stats[$key]['m'][] = $meetingTime . '|' . $homeClean . '|' . $awayClean . '|' . $ftH . '|' . $ftA . '|' . ($validHt ? (int)$fhHomeStr : '') . '|' . ($validHt ? (int)$fhAwayStr : '');
     }
+
     $complete = feof($handle);
     flock($handle, LOCK_UN);
     fclose($handle);
+    unset($seen);
+
     clearstatcache(true, $file);
-    if (!$complete || $version !== '8:'.filemtime($file).':'.filesize($file)) return [];
+    if (!$complete || $version !== '9:' . filemtime($file) . ':' . filesize($file)) {
+        return [];
+    }
+
     $temporary = tempnam(sys_get_temp_dir(), 'sabaraja-h2h-');
     if ($temporary !== false) {
-        if (file_put_contents($temporary,json_encode(['version'=>$version,'stats'=>$stats]),LOCK_EX) === false || !@rename($temporary,$cache)) @unlink($temporary);
+        $json = json_encode(['version' => $version, 'stats' => $stats], JSON_UNESCAPED_UNICODE);
+        if ($json === false || file_put_contents($temporary, $json, LOCK_EX) === false || !@rename($temporary, $cache)) {
+            @unlink($temporary);
+        }
+        unset($json);
     }
+
     return $stats;
 }
+
 function patternH2hProfile(array $stats, string $before): ?array {
-    $goals=[];
-    foreach(patternH2hRecentBefore($stats,$before,PHP_INT_MAX) as $meeting) if(($meeting['totalGoals'] ?? null)!==null) $goals[]=(int)$meeting['totalGoals'];
-    $n=count($goals);
-    if($n<5) return null;
-    return ['n'=>$n,'avg'=>round(array_sum($goals)/$n,2),
-        'under15'=>round(100*count(array_filter($goals,fn($g)=>$g<2))/$n,1),
-        'zero'=>round(100*count(array_filter($goals,fn($g)=>$g===0))/$n,1)];
+    $byTime = [];
+    foreach ($stats['m'] ?? [] as $encoded) {
+        $sep = strpos($encoded, '|');
+        if ($sep === false) continue;
+        $time = substr($encoded, 0, $sep);
+        if ($time === '' || $time >= $before) continue;
+        $parts = explode('|', $encoded);
+        $totalGoals = (int)($parts[3] ?? 0) + (int)($parts[4] ?? 0);
+        if (isset($byTime[$time]) && $byTime[$time] !== $totalGoals) {
+            $byTime[$time] = null;
+        } elseif (!array_key_exists($time, $byTime)) {
+            $byTime[$time] = $totalGoals;
+        }
+    }
+    $goals = [];
+    foreach ($byTime as $g) {
+        if ($g !== null) $goals[] = $g;
+    }
+    $n = count($goals);
+    if ($n < 5) return null;
+    $under15 = 0;
+    $zero = 0;
+    $sum = 0;
+    foreach ($goals as $g) {
+        $sum += $g;
+        if ($g < 2) $under15++;
+        if ($g === 0) $zero++;
+    }
+    return [
+        'n' => $n,
+        'avg' => round($sum / $n, 2),
+        'under15' => round(100 * $under15 / $n, 1),
+        'zero' => round(100 * $zero / $n, 1),
+    ];
 }

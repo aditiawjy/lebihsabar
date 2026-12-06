@@ -74,10 +74,9 @@ def normalize_match_date(raw_date):
     except ValueError:
         return None
     dt = dt.replace(tzinfo=TZ_PLUS8) if dt.tzinfo is None else dt.astimezone(TZ_PLUS8)
-    hm = (dt.hour, dt.minute, dt.second)
-    if hm == (12, 1, 0):
-        dt = dt - timedelta(minutes=1)
-    elif hm == (23, 59, 0):
+    if 1 <= dt.minute <= 3:
+        dt = dt.replace(minute=0, second=0, microsecond=0)
+    elif (dt.hour, dt.minute, dt.second) == (23, 59, 0):
         dt = dt + timedelta(minutes=1)
     return dt.isoformat(timespec='seconds')
 

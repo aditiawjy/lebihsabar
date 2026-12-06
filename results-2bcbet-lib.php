@@ -58,10 +58,10 @@ function results2bcbetNormalizeDate(string $rawDate, DateTimeZone $zone): ?strin
     } catch (Throwable $e) {
         return null;
     }
-    $timePart = $dt->format('H:i:s');
-    if ($timePart === '12:01:00') {
-        $dt = $dt->modify('-1 minute');
-    } elseif ($timePart === '23:59:00') {
+    $minute = (int)$dt->format('i');
+    if ($minute >= 1 && $minute <= 3) {
+        $dt = $dt->setTime((int)$dt->format('H'), 0, 0);
+    } elseif ($dt->format('H:i:s') === '23:59:00') {
         $dt = $dt->modify('+1 minute');
     }
     return $dt->format('Y-m-d\TH:i:sP');

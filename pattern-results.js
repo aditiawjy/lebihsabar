@@ -142,7 +142,7 @@
         (times.length ? ' · Pembaruan terlama ' + new Date(Math.min(...times)).toLocaleString('id-ID') : ''), update ? 'ok' : 'cached');
       }
       rendered = ''; renderResults();
-      if (update && !updateError) await saveResults(true);
+      if (update && !updateError) await saveResults(true, { fromRefresh: true });
     } catch (error) {
       if (update) await window.SabarajaSyncHistory?.failure('2bcbet',requestedDate,'fetch',error);
       reportTelegramHealth('api','error');
@@ -368,14 +368,30 @@
     if (collapsedLeagues.delete(league)) renderResults();
     document.getElementById('results-league-' + league)?.scrollIntoView({behavior:'smooth',block:'start'});
   });
-  async function saveResults(automatic = false) {
-    const matches = saveMatches.concat(vsoccerSaveDate === date.value ? vsoccerSaveMatches : []);
-    if ((!automatic && busy) || saving || !matches.length) return;
+  async function saveResults(automatic = false, { fromRefresh = false } = {}) {
+    const showSummary = !automatic || fromRefresh;
     const selectedDate = date.value;
+    const matches = saveMatches.concat(vsoccerSaveDate === selectedDate ? vsoccerSaveMatches : []);
+    if ((!automatic && busy) || saving) return;
+    if (!matches.length) {
+      if (showSummary && saveSummary) {
+        saveSummary.hidden = false; saveSummary.classList.remove('is-error', 'has-updates');
+        saveSummary.textContent = `Pembaruan ${selectedDate} selesai · Insert (baru): 0 · Update (diperbarui): 0 · Belum ada pertandingan selesai untuk disimpan ke matches.csv.`;
+      }
+      if (showSummary) setSaveState('CSV · 0 insert / 0 update', 'Belum ada pertandingan selesai untuk disimpan.');
+      return;
+    }
     const fingerprint = JSON.stringify([selectedDate, matches]);
-    if (automatic && fingerprint === savedFingerprint) return;
+    if (automatic && fingerprint === savedFingerprint) {
+      if (fromRefresh && saveSummary) {
+        saveSummary.hidden = false; saveSummary.classList.remove('is-error', 'has-updates');
+        saveSummary.textContent = `Pembaruan ${selectedDate} selesai · Insert (baru): 0 · Update (diperbarui): 0 · Tidak ada perubahan baru (data sudah tersimpan di matches.csv).`;
+      }
+      if (fromRefresh) setSaveState('CSV · 0 insert / 0 update', 'Tidak ada perubahan baru; data sudah sinkron dengan matches.csv.');
+      return;
+    }
     saving = true; updateSaveButton(); setSaveState('Menyimpan CSV…', 'Menyimpan hasil selesai…', 'loading');
-    if (!automatic && saveSummary) { saveSummary.hidden=false; saveSummary.classList.remove('is-error'); saveSummary.textContent='Menyimpan ke matches.csv…'; }
+    if (showSummary && saveSummary) { saveSummary.hidden = false; saveSummary.classList.remove('is-error', 'has-updates'); saveSummary.textContent = 'Menyimpan hasil ke matches.csv…'; }
     try {
       const response = await fetch('save_matches_csv.php', {
         method:'POST', headers:{'Content-Type':'application/json'},
@@ -386,17 +402,22 @@
       window.SabarajaSyncHistory?.refresh();
       savedFingerprint = fingerprint;
       if (date.value === selectedDate) {
+        const inserted = Number(data.inserted ?? 0);
+        const updated = Number(data.updated ?? 0);
+        const skippedDuplicate = Number(data.skipped_duplicate ?? 0);
+        const skippedInvalid = Number(data.skipped_invalid ?? 0);
         if (saveSummary) {
           saveSummary.hidden = false; saveSummary.classList.remove('is-error');
-          saveSummary.textContent = `${automatic ? 'Sinkronisasi otomatis' : 'Sinkronisasi selesai'} · ${data.inserted ?? 0} baru · ${data.updated ?? 0} diperbarui · ${data.skipped_duplicate ?? 0} sudah ada dan sama` + (data.skipped_invalid ? ` · ${data.skipped_invalid} tidak valid` : '') + '.' + (data.updated ? ` Skor ${data.updated} pertandingan di CSV berbeda dari API dan sudah diganti dengan skor API.` : '');
-          saveSummary.classList.toggle('has-updates', Boolean(data.updated));
+          const prefix = fromRefresh ? `Pembaruan ${selectedDate} selesai` : (automatic ? 'Sinkronisasi otomatis' : 'Sinkronisasi selesai');
+          saveSummary.textContent = `${prefix} · Insert (baru): ${inserted} · Update (diperbarui): ${updated} · Sama (dilewati): ${skippedDuplicate}` + (skippedInvalid ? ` · ${skippedInvalid} dilewati/tidak valid` : '') + '.' + (updated ? ` Skor ${updated} pertandingan di CSV berbeda dari API dan sudah diganti dengan skor API.` : '');
+          saveSummary.classList.toggle('has-updates', Boolean(updated));
         }
-        setSaveState(data.inserted || data.updated ? `CSV · ${data.inserted} baru / ${data.updated} update` : 'CSV sinkron',
-          `${automatic ? 'Sinkron otomatis' : 'Tersimpan'}: ${data.inserted} pertandingan baru, ${data.updated} diperbarui, ${data.skipped_duplicate} sudah ada. Backup CSV dibuat otomatis.`);
+        setSaveState(`CSV · ${inserted} insert / ${updated} update`,
+          `${automatic ? 'Sinkron otomatis' : 'Tersimpan'}: ${inserted} insert (baru), ${updated} update (diperbarui), ${skippedDuplicate} sudah ada. Backup CSV dibuat otomatis.`);
         if (data.history_saved === false) setSaveState('CSV tersimpan · riwayat gagal', 'CSV tersimpan, tetapi riwayat tidak dapat dicatat.', 'error');
       }
     } catch (error) {
-      if (!automatic && saveSummary && date.value === selectedDate) { saveSummary.classList.add('is-error'); saveSummary.textContent='Gagal menyimpan: '+error.message; }
+      if (showSummary && saveSummary && date.value === selectedDate) { saveSummary.hidden = false; saveSummary.classList.add('is-error'); saveSummary.textContent = 'Gagal menyimpan ke matches.csv: ' + error.message; }
       if (date.value === selectedDate) setSaveState('CSV gagal disimpan', 'Gagal menyimpan: ' + error.message, 'error');
     } finally {
       saving = false; updateSaveButton();
@@ -416,7 +437,7 @@
   teamSearch.addEventListener('input', renderResults);
   phaseFilter.addEventListener('change', renderResults);
   for (const filter of [leagueFilter,marketFilter]) filter.addEventListener('change', renderResults);
-  date.addEventListener('change', () => { resultSnapshots = []; rendered = ''; renderResults(); saveMatches = []; vsoccerSaveMatches = []; vsoccerSaveDate = null; setSaveState(''); updateSaveButton(); load(false); });
+  date.addEventListener('change', () => { resultSnapshots = []; rendered = ''; renderResults(); saveMatches = []; vsoccerSaveMatches = []; vsoccerSaveDate = null; if (saveSummary) { saveSummary.hidden = true; saveSummary.classList.remove('is-error', 'has-updates'); } setSaveState(''); updateSaveButton(); load(false); });
   window.addEventListener('pagehide', () => { stopped = true; });
   window.addEventListener('pageshow', event => { if (event.persisted) { stopped = false; load(false); } });
   document.addEventListener('pattern-results-cache-refresh', () => load(false));

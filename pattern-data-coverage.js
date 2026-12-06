@@ -24,10 +24,10 @@
         const items=Object.entries(day.leagues), total=items.reduce((sum,[,count])=>sum+count,0);
         const box=document.createElement('details'); box.className='coverage-day';
         const heading=document.createElement('summary');
-        heading.textContent=`${dateLabel(day.date)} · ${total ? `${total} hasil di ${items.length} liga` : 'Belum ada hasil di CSV'} · ${day.msportsSnapshots.length === 2 ? 'arsip MSports tersedia' : `arsip MSports belum lengkap (${day.msportsSnapshots.length}/2)`}`;
+        heading.textContent=`${dateLabel(day.date)} · ${total ? `${total} hasil di ${items.length} liga` : 'Belum ada hasil di CSV'} · ${day.msportsSnapshots.length === 2 ? 'arsip API tersedia' : `arsip API belum lengkap (${day.msportsSnapshots.length}/2)`}`;
         box.append(heading);
         const note=document.createElement('p');
-        note.textContent=(day.msportsSnapshots.length ? 'Arsip MSports: '+day.msportsSnapshots.map(s=>`${dateLabel(s.session)} (${timeLabel(s.updatedAt)})`).join(', ')+'. ' : 'Belum ada arsip sesi MSports untuk tanggal ini. ')+
+        note.textContent=(day.msportsSnapshots.length ? 'Arsip API 2bcbet: '+day.msportsSnapshots.map(s=>`${dateLabel(s.session)} (${timeLabel(s.updatedAt)})`).join(', ')+'. ' : 'Belum ada arsip sesi API 2bcbet untuk tanggal ini. ')+
           (day.vsoccerUpdatedAt ? 'Pembaruan Results V-Soccer untuk tanggal sumber WIB: '+timeLabel(day.vsoccerUpdatedAt)+'.' : 'Pembaruan Results V-Soccer untuk tanggal sumber WIB belum tercatat di cache.');
         box.append(note);
         const list=document.createElement('ul');

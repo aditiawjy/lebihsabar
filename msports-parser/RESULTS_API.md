@@ -1,64 +1,41 @@
-# API Results langsung
+# API Results langsung (2bcbet)
 
-Endpoint terverifikasi dari bundle JavaScript publik MSports pada 17 Oktober 2026:
+Endpoint JSON yang dipakai oleh halaman `https://www.2bcbet.com/2bc/Purpose/Result.aspx`:
 
-`POST https://msports.m88.com/api/v1/report/result/{opCode}/{ts}/match`
+`POST https://www.2bcbet.com/Handle/Result.ashx`
 
-Header: `Authorization: Bearer {auth.acccessToken}` dan `Content-Type: application/json`.
-Ejaan `acccessToken` mengikuti nama yang dipakai situs.
+Form payload (`application/x-www-form-urlencoded`):
 
-Payload yang dipakai halaman Results (soccer `sport_id: 10`):
-
-```json
-{
-  "sport_id": 10,
-  "language_id": "en-US",
-  "league_id": 0,
-  "from_date": "2026-10-17T00:00:00.000+08:00",
-  "to_date": "2026-10-17T23:59:59.999+08:00"
-}
+```text
+Method=GetSportResult&ReportDate=dd/MM/yyyy&ReportDateTo=&SportID=1&LeagueID={LeagueID}&OrMode=0
 ```
 
-Situs meminta semua league lalu memfilternya di antarmuka. Angka 16 pada nama
-League 16 bukan bukti bahwa ID API-nya 16. Jangan mengganti `sport_id` menjadi 16.
-Offset tanggal mengikuti browser pada situs asli; klien ini memakai UTC+8 sebagai
-default agar sesuai data League 16 lokal. Opsi `--utc-offset` tersedia.
+Tidak membutuhkan login, cookie sesi, atau impor cURL.
 
-## Pemakaian tanpa extension
+## Pemetaan Liga
 
-Konfigurasi dari cURL sudah dapat diimpor tanpa menjalankan perintah cURL tersebut:
+| Kunci | `LeagueID` 2bcbet | ID kanonik (`events`) | Nama liga di `matches.csv` |
+|---|---|---|---|
+| `15` | `50626` | `10026214` | `SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play` |
+| `16` | `111605` | `10031403` | `SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play` |
+| `20` | `50627` | `10026211` | `SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play` |
+| `vietnam15` | `116012` | `10031619` | `SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play` |
+| `f24-club` | `118080` | `10031501` | `E-FOOTBALL F24 ELITE CLUB FRIENDLY - 16 Mins Play` |
+| `f24-international` | `118077` | `10031502` | `E-FOOTBALL F24 INTERNATIONAL FRIENDLY - 16 Mins Play` |
+| `f26-club` | `138202` | `10034432` | `E-FOOTBALL F26 ELITE CLUB FRIENDLY - 16 Mins Play` |
+| `f26-international` | `138646` | `10034496` | `E-FOOTBALL F26 INTERNATIONAL FRIENDLY - 16 Mins Play` |
+
+## Pemakaian
+
+- Dari halaman Pattern (`pattern-results-data.php` & `pattern-all-results.php`), PHP mengambil data langsung melalui `results-2bcbet-lib.php` (cURL paralel) lalu menyimpan cache ke `%LOCALAPPDATA%/Sabaraja/results/msports-YYYY-MM-DD.json` dan menyinkronkannya ke `matches.csv` melalui `save_matches_csv.php`.
+- Dari CLI Python:
 
 ```powershell
-python msports-parser/results_api.py --import-curl "C:\path\request.txt" --date 2026-10-17
+python msports-parser/results_api.py --date 2026-12-06
 ```
 
-Sesi dan header disimpan dengan Windows DPAPI di
-`%LOCALAPPDATA%/Sabaraja/msports-session.bin`, di luar folder web, terenkripsi
-untuk akun Windows yang melakukan impor. Setelah impor, cukup jalankan perintah
-pengambilan tanggal di bawah; tidak perlu environment variable. Header asli dari
-request dipertahankan karena pengujian header minimal mendapat HTTP 403.
+## Catatan Normalisasi
 
-Alternatif tanpa konfigurasi tersimpan:
-Isi environment variable `MSPORTS_OPCODE`, `MSPORTS_SESSION` (nilai `ts`), dan
-`MSPORTS_BEARER` dari sesi login akun sendiri yang masih berlaku. Jangan menyimpan
-token di repo, folder web, atau membagikannya di chat.
-
-```powershell
-python msports-parser/results_api.py --date 2026-10-17
-```
-
-Hasil JSON disimpan di `%LOCALAPPDATA%/Sabaraja/results/`, di luar folder web.
-Klien berjalan langsung melalui HTTP dan tidak memerlukan extension atau browser
-yang terus terbuka. Sesi yang kedaluwarsa tetap perlu diperbarui.
-
-## Status verifikasi
-
-Endpoint, header, dan payload ditemukan dari `main.80cec510.chunk.js` serta
-`7.bebc623a.chunk.js` milik situs. Alur Results situs memeriksa sesi sebelum request.
-Panggilan langsung terautentikasi berhasil diuji: HTTP 200, status 1, lalu berhasil
-diulang menggunakan konfigurasi DPAPI tanpa browser atau extension. Respons
-`data` adalah daftar pertandingan, bukan daftar league. League 16 memiliki
-`events: "10031403"`; `match_date` pada respons memuat offset `+08:00`.
-`fs_home` memuat pasangan HT_FT, misalnya `0:0_1:0`. Jangan menganggap `0:0_0:0`
-sebagai hasil final tanpa memeriksa `st_fs: "Y"` dan `st_hs: "Y"`.
-Klien menyimpan respons asli dan belum menulis `matches.csv`.
+- `ReportDate` memakai sesi siang-ke-siang UTC+8 (`dd/MM/yyyy`).
+- Slot batas `12:01:00` dinormalisasi ke `12:00:00` dan `23:59:00` ke `00:00:00` hari berikutnya agar konsisten dengan entri historis di `matches.csv`.
+- Hanya pertandingan dengan `HalfState == 1` dan `FullState == 1` serta format skor numerik `H:A` yang dianggap selesai (`st_hs: "Y"`, `st_fs: "Y"`). Status `2/3/4` (seperti `Refund` atau `Abandoned`) ditandai `st_postponed: "Y"` dan tidak disimpan ke `matches.csv`.

@@ -37,14 +37,14 @@
     const end = today(), start = previous(end), lines = [], failures = [];
     summary.textContent = `Memperbarui semua data ${start}–${end}…`;
     try {
-      let msportsFetched = false;
+      let resultsFetched = false;
       try {
         const data = await request('pattern-all-results.php', {method:'POST'});
-        if (data.start !== start || data.end !== end || !Array.isArray(data.matches)) throw new Error('Tanggal atau format hasil MSports tidak sesuai.');
-        msportsFetched = true;
+        if (data.start !== start || data.end !== end || !Array.isArray(data.matches)) throw new Error('Tanggal atau format hasil 2bcbet tidak sesuai.');
+        resultsFetched = true;
         const stats = await save(data.matches);
         lines.push(display('SABA dan E-Football',stats) + (data.missingHt ? `; ${data.missingHt} hasil tanpa HT dilewati (termasuk kemungkinan duplikat antar sesi)` : ''));
-      } catch (error) { failures.push('SABA dan E-Football: '+error.message); if (!msportsFetched) await window.SabarajaSyncHistory?.failure('MSports',end,'fetch',error); }
+      } catch (error) { failures.push('SABA dan E-Football: '+error.message); if (!resultsFetched) await window.SabarajaSyncHistory?.failure('2bcbet',end,'fetch',error); }
       const vsoccer = [];
       for (const day of [start,end]) {
         summary.textContent = `Mengambil V-Soccer ${day}…`;
@@ -57,7 +57,7 @@
       try { lines.push(display('V-Soccer', await save(vsoccer))); }
       catch (error) { failures.push('Penyimpanan V-Soccer: '+error.message); }
       summary.classList.toggle('is-error', failures.length > 0);
-      summary.textContent = `${failures.length ? 'Pembaruan belum lengkap' : 'Pembaruan selesai'} (${start}–${end}) · ${lines.join(' · ')}${failures.length ? ' · Gagal: '+failures.join('; ') : ''}. Tanggal MSports UTC+8; V-Soccer WIB.`;
+      summary.textContent = `${failures.length ? 'Pembaruan belum lengkap' : 'Pembaruan selesai'} (${start}–${end}) · ${lines.join(' · ')}${failures.length ? ' · Gagal: '+failures.join('; ') : ''}. Tanggal 2bcbet UTC+8; V-Soccer WIB.`;
       window.SabarajaSyncHistory?.refresh();
     } finally { button.disabled = false; document.dispatchEvent(new CustomEvent('pattern-results-cache-refresh')); }
   });

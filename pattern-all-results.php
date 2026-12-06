@@ -3,22 +3,21 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); echo json_encode(['error'=>'Metode tidak didukung.']); exit; }
 set_time_limit(180);
+require_once __DIR__ . '/results-2bcbet-lib.php';
 $zone = new DateTimeZone('Asia/Singapore');
 $today = new DateTimeImmutable((new DateTimeImmutable('now', new DateTimeZone('Asia/Jakarta')))->format('Y-m-d').' 00:00:00', $zone);
 $start = $today->modify('-1 day');
-$dir = getenv('SABARAJA_RESULTS_DIR') ?: '';
-$session = getenv('SABARAJA_SESSION_FILE') ?: '';
-$python = getenv('SABARAJA_PYTHON') ?: '';
-if (!$dir || !$session || !is_file($python)) { http_response_code(503); echo json_encode(['error'=>'Konfigurasi API belum lengkap.']); exit; }
+$dir = results2bcbetDir();
 $matches = []; $missingHt = 0;
 foreach ([$start->modify('-1 day'), $start, $today] as $sessionDay) {
     $day = $sessionDay->format('Y-m-d');
     $output = $dir.'/msports-'.$day.'.json';
-    $process = proc_open([$python, __DIR__.'/msports-parser/results_api.py', '--date', $day, '--utc-offset', '8', '--output', $output, '--session-file', $session], [0=>['pipe','r'],1=>['pipe','w'],2=>['pipe','w']], $pipes, __DIR__, null, ['bypass_shell'=>true]);
-    if (!is_resource($process)) { http_response_code(503); echo json_encode(['error'=>'Pengambil API tidak dapat dijalankan.']); exit; }
-    fclose($pipes[0]); stream_get_contents($pipes[1]); fclose($pipes[1]); $err = trim(stream_get_contents($pipes[2])); fclose($pipes[2]);
-    if (proc_close($process) !== 0) { http_response_code(502); echo json_encode(['error'=>preg_match('/^API menolak sesi \(HTTP (?:401|403)\); perbarui sesi login\.$/D', $err) ? $err : 'Pengambilan API MSports gagal untuk '.$day.'.']); exit; }
-    $payload = json_decode(file_get_contents($output), true);
+    try {
+        $payload = results2bcbetFetchDate($day, $output);
+    } catch (Throwable $e) {
+        http_response_code(502);
+        echo json_encode(['error'=>'Pengambilan API 2bcbet gagal untuk '.$day.': '.$e->getMessage()], JSON_UNESCAPED_UNICODE); exit;
+    }
     if (!isset($payload['data']) || !is_array($payload['data'])) { http_response_code(502); echo json_encode(['error'=>'Data API tidak valid untuk '.$day.'.']); exit; }
     foreach ($payload['data'] as $row) {
         $league = trim((string)($row['event_name'] ?? ''));

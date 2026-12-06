@@ -5,7 +5,7 @@ require_once __DIR__.'/sync-history-lib.php';
 if ($_SERVER['REQUEST_METHOD']==='POST') {
     $data=json_decode(file_get_contents('php://input'),true);
     $source=$data['source'] ?? ''; $date=$data['date'] ?? '';
-    if (!in_array($source,['MSports','V-Soccer','CSV'],true) || !preg_match('/^\d{4}-\d{2}-\d{2}$/D',$date)) { http_response_code(400); echo json_encode(['error'=>'Data riwayat tidak valid.']); exit; }
+    if (!in_array($source,['2bcbet','MSports','V-Soccer','CSV'],true) || !preg_match('/^\d{4}-\d{2}-\d{2}$/D',$date)) { http_response_code(400); echo json_encode(['error'=>'Data riwayat tidak valid.']); exit; }
     $stage=in_array($data['stage'] ?? '',['fetch','save'],true) ? $data['stage'] : 'fetch';
     $reason=in_array($data['reason'] ?? '',['session','network','invalid','unknown'],true) ? $data['reason'] : 'unknown';
     if (!syncHistoryAppend(['status'=>'failed','source'=>$source,'stage'=>$stage,'reason'=>$reason,'requestedDates'=>[$date]])) { http_response_code(503); echo json_encode(['error'=>'Riwayat tidak dapat disimpan.']); exit; }

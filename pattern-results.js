@@ -50,7 +50,7 @@
     const panel = document.getElementById('pattern-api-health');
     panel.className = 'results-api-health' + (state === 'ok' ? ' is-ok' : state === 'error' ? ' is-error' : '');
     if (state === 'error') { const details = panel.closest('details'); if (details) details.open = true; }
-    document.getElementById('pattern-api-health-title').textContent = state === 'ok' ? 'API MSports terhubung' : state === 'error' ? 'Pembaruan API MSports gagal' : state === 'loading' ? 'Memeriksa API MSports…' : 'Status API MSports belum diperiksa';
+    document.getElementById('pattern-api-health-title').textContent = state === 'ok' ? 'API 2bcbet terhubung' : state === 'error' ? 'Pembaruan API 2bcbet gagal' : state === 'loading' ? 'Memeriksa API 2bcbet…' : 'Status API 2bcbet belum diperiksa';
     document.getElementById('pattern-api-health-detail').textContent = message;
   }
   function setSaveState(label, detail = label, state = 'ok') {
@@ -130,10 +130,9 @@
       document.getElementById('pattern-results-last-updated').textContent = apiTimestamp ? 'API ' + apiTimestamp : 'API belum tersedia';
       const incomplete = snapshots.some(data => data.snapshotFilesAvailable < data.snapshotFilesExpected);
       if (updateError) {
-        await window.SabarajaSyncHistory?.failure('MSports',requestedDate,'fetch',updateError);
-        const expired = /401|403|menolak sesi|perbarui sesi login/i.test(updateError);
-        reportTelegramHealth('api', expired ? 'denied' : 'error');
-        showApiHealth('error', (expired ? 'Sesi ditolak (HTTP 401/403); kemungkinan kedaluwarsa. Perbarui sesi login dengan curl terbaru. ' : updateError + ' ') + (apiTimestamp ? 'Berkas tersimpan terlama: ' + apiTimestamp + '.' : 'Belum ada data tersimpan untuk tanggal ini.') + ' Tekan Perbarui tanggal ini untuk mencoba lagi.');
+        await window.SabarajaSyncHistory?.failure('2bcbet',requestedDate,'fetch',updateError);
+        reportTelegramHealth('api', 'error');
+        showApiHealth('error', updateError + ' ' + (apiTimestamp ? 'Berkas tersimpan terlama: ' + apiTimestamp + '.' : 'Belum ada data tersimpan untuk tanggal ini.') + ' Tekan Perbarui tanggal ini untuk mencoba lagi.');
         setApiState(apiHealthMessage, 'error');
       } else {
         if (update) reportTelegramHealth('api',!times.length || Date.now()-Math.min(...times)>180000?'stale':'ok');
@@ -145,8 +144,8 @@
       rendered = ''; renderResults();
       if (update && !updateError) await saveResults(true);
     } catch (error) {
-      if (update) await window.SabarajaSyncHistory?.failure('MSports',requestedDate,'fetch',error);
-      reportTelegramHealth('api',/401|403|menolak sesi|perbarui sesi login/i.test(error.message || '')?'denied':'error');
+      if (update) await window.SabarajaSyncHistory?.failure('2bcbet',requestedDate,'fetch',error);
+      reportTelegramHealth('api','error');
       if (snapshotDate !== requestedDate) { resultSnapshots = []; saveMatches = []; }
       showApiHealth('error', (error.message || 'Tidak dapat memuat hasil API.') + (apiTimestamp && snapshotDate === requestedDate ? ' Data tersimpan terakhir: ' + apiTimestamp + '.' : ' Data untuk tanggal ini belum dapat dimuat.') + ' Tekan Perbarui tanggal ini untuk mencoba lagi.');
       rendered = ''; renderResults();
@@ -181,7 +180,7 @@
       if (signature !== rendered) {
         const visibleCount = snapshots.filter(data=>selectedLeague==='all'||selectedLeague===data.league).reduce((sum,data) => sum + data.displayMatches.filter(match=>matchesSearch(match,data)).length,0);
         searchStatus.hidden = !query && selectedPhase === 'all' && selectedLeague === 'all' && selectedMarket === 'all';
-        searchStatus.textContent = !searchStatus.hidden ? `${visibleCount} pertandingan cocok pada liga MSports. Ringkasan dan sinkronisasi tetap mencakup seluruh pertandingan.` : '';
+        searchStatus.textContent = !searchStatus.hidden ? `${visibleCount} pertandingan cocok pada liga 2bcbet. Ringkasan dan sinkronisasi tetap mencakup seluruh pertandingan.` : '';
         const positions = [...host.querySelectorAll('.results-scroll')].map(el => el.scrollTop);
         // Build off-screen so periodic updates never collapse the page mid-scroll.
         const pagePositions = [];

@@ -41,7 +41,7 @@
   <details class="results-more">
     <summary>Info, status API &amp; alat data</summary>
   <div id="pattern-api-health" class="results-api-health" role="status" aria-live="polite">
-    <strong id="pattern-api-health-title">Status API MSports: belum diperiksa</strong>
+    <strong id="pattern-api-health-title">Status API 2bcbet: belum diperiksa</strong>
     <span id="pattern-api-health-detail">Memuat data tersimpan. Status koneksi baru diketahui setelah pembaruan API.</span>
   </div>
   <div class="results-controls">
@@ -49,7 +49,7 @@
     <button id="pattern-results-save" type="button" disabled class="results-save-secondary" title="Hanya perlu jika penyimpanan otomatis gagal" aria-describedby="pattern-results-save-help">Simpan ulang ke CSV</button>
   </div>
   <div class="results-context">
-    <p class="results-timezone"><strong>Waktu pertandingan MSports: UTC+8</strong> · 1 jam lebih cepat dari WIB. V-Soccer menggunakan WIB (UTC+7).</p>
+    <p class="results-timezone"><strong>Waktu pertandingan 2bcbet: UTC+8</strong> · 1 jam lebih cepat dari WIB. V-Soccer menggunakan WIB (UTC+7).</p>
     <details class="results-legend"><summary>Informasi liga, sinkronisasi, dan istilah</summary>
       <p>League 15, League 20, dan E-Football memakai hari kalender. League 16 dan Vietnam memakai sesi 12.00–00.45 hari berikutnya; sebelum 12.00 UTC+8 yang tampil adalah sesi sebelumnya.</p>
       <p id="pattern-results-save-help"><strong>Perbarui tanggal ini</strong> mengambil hasil dan langsung menyimpannya ke matches.csv. <strong>Perbarui kemarin + hari ini</strong> melakukan hal yang sama untuk semua liga dan V-Soccer. <strong>Simpan ulang</strong> hanya perlu jika penyimpanan otomatis gagal. Data yang sama dilewati.</p>

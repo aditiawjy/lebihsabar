@@ -2,13 +2,8 @@
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 require_once __DIR__ . '/pattern-results-period.php';
-$localAppData = getenv('LOCALAPPDATA');
-if (!$localAppData) {
-    $userProfile = getenv('USERPROFILE');
-    $localAppData = $userProfile ? rtrim($userProfile, '\\/') . '/AppData/Local' : '';
-}
-$directory = getenv('SABARAJA_RESULTS_DIR') ?: ($localAppData ? $localAppData . '/Sabaraja/results' : '');
-$sessionFile = getenv('SABARAJA_SESSION_FILE') ?: ($localAppData ? $localAppData . '/Sabaraja/msports-session.bin' : '');
+require_once __DIR__ . '/results-2bcbet-lib.php';
+$directory = results2bcbetDir();
 $date = $_GET['date'] ?? date('Y-m-d');
 $league = $_GET['league'] ?? '16';
 $leagues = ['vietnam15'=>'10031619', '15'=>'10026214', '16'=>'10031403', '20'=>'10026211',
@@ -38,16 +33,6 @@ $periodStart = new DateTimeImmutable($period['periodStart']);
 $periodEnd = new DateTimeImmutable($period['periodEnd']);
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     set_time_limit(90);
-    $python = getenv('SABARAJA_PYTHON') ?: '';
-    if ($python === '' && $localAppData !== '') {
-        $pythonCandidates = glob($localAppData . '/Programs/Python/Python*/python.exe') ?: [];
-        rsort($pythonCandidates, SORT_NATURAL);
-        $python = $pythonCandidates[0] ?? '';
-    }
-    if ($python === '' || !is_file($python)) {
-        http_response_code(503);
-        echo json_encode(['error'=>'Python tidak ditemukan. Atur SABARAJA_PYTHON ke python.exe yang terpasang.']); exit;
-    }
     if ($directory === '') {
         http_response_code(503);
         echo json_encode(['error'=>'Folder data Results tidak dapat ditentukan. Atur SABARAJA_RESULTS_DIR.']); exit;
@@ -59,23 +44,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // The provider's Results date represents a noon-to-noon session.
     // A calendar day therefore needs the previous session and the current one.
     foreach ([$previousDate, $date] as $apiDate) {
-    $outputFile = $directory . '/msports-' . $apiDate . '.json';
-    $process = proc_open([$python, __DIR__.'/msports-parser/results_api.py', '--date', $apiDate,
-        '--utc-offset', '8', '--output', $outputFile, '--session-file', $sessionFile],
-        [0=>['pipe','r'],1=>['pipe','w'],2=>['pipe','w']], $pipes, __DIR__, null, ['bypass_shell'=>true]);
-    if (!is_resource($process)) {
-        http_response_code(503); echo json_encode(['error'=>'Pengambil Results tidak dapat dijalankan.']); exit;
-    }
-    fclose($pipes[0]);
-    $stdout = stream_get_contents($pipes[1]); fclose($pipes[1]);
-    $stderr = stream_get_contents($pipes[2]); fclose($pipes[2]);
-    if (proc_close($process) !== 0) {
-        http_response_code(502);
-        $detail = trim($stderr);
-        $safeError = '/^(?:API menolak sesi \(HTTP (?:401|403)\); perbarui sesi login\.|API mengembalikan HTTP \d+\.|Koneksi ke API Results gagal atau timeout\.|Respons API bukan JSON yang valid\.|API belum mengembalikan hasil sukses \(status bukan 1\)\.|Struktur data Results berubah; respons tidak disimpan\.|Konfigurasi sesi .*|Konfigurasi sesi belum lengkap: [A-Z0-9_, ]+)$/D';
-        $reason = preg_match($safeError, $detail) ? $detail : 'Pengambil API gagal tanpa detail aman.';
-        echo json_encode(['error'=>'Pembaruan API gagal: '.$reason.' Data tersimpan tetap tersedia.']); exit;
-    }
+        $outputFile = $directory . '/msports-' . $apiDate . '.json';
+        try {
+            results2bcbetFetchDate($apiDate, $outputFile);
+        } catch (Throwable $e) {
+            http_response_code(502);
+            echo json_encode(['error'=>'Pembaruan API gagal: '.$e->getMessage().' Data tersimpan tetap tersedia.'], JSON_UNESCAPED_UNICODE); exit;
+        }
     }
 }
 $data = is_file($file) ? json_decode(file_get_contents($file), true) : null;
@@ -134,4 +109,4 @@ echo json_encode(array_merge($period, ['date'=>$date, 'league'=>$league, 'update
     'snapshotFilesAvailable'=>count($times), 'snapshotFilesExpected'=>2,
     'eventId'=>$leagues[$league], 'name'=>$extraNames[$league] ?? ('League ' . $league),
     'displayName'=>$extraLabels[$league] ?? ('League ' . $league), 'apiOnly'=>isset($extraNames[$league]), 'extraCard'=>isset($extraNames[$league]) && $league !== 'vietnam15',
-    'matches'=>$rows, 'saveMatches'=>$saveMatches, 'source'=>'MSports Results', 'timezone'=>'UTC+8']), JSON_UNESCAPED_UNICODE);
+    'matches'=>$rows, 'saveMatches'=>$saveMatches, 'source'=>'2bcbet Results', 'timezone'=>'UTC+8']), JSON_UNESCAPED_UNICODE);

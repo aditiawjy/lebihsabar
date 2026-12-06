@@ -1,26 +1,43 @@
-"""Fetch the native MSports Results JSON without a browser or extension."""
+"""Fetch Results JSON from 2bcbet.com without a browser or login session."""
 import argparse
-from datetime import date, datetime, time, timedelta, timezone
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
-import sys
 import re
+import sys
+import time as _time
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote
+from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-ORIGIN = 'https://msports.m88m8idtop.com'
-ALLOWED_ORIGINS = (ORIGIN, 'https://msports.m88.com')
+ENDPOINT = 'https://www.2bcbet.com/Handle/Result.ashx'
+REFERER = 'https://www.2bcbet.com/2bc/Purpose/Result.aspx'
 CONFIG = Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'Sabaraja' / 'msports-session.bin'
+TZ_PLUS8 = timezone(timedelta(hours=8))
+
+LEAGUE_MAP = {
+    50626: {'events': '10026214', 'event_name': 'SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play', 'efootball': False},
+    111605: {'events': '10031403', 'event_name': 'SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play', 'efootball': False},
+    50627: {'events': '10026211', 'event_name': 'SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play', 'efootball': False},
+    116012: {'events': '10031619', 'event_name': 'SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play', 'efootball': False},
+    118080: {'events': '10031501', 'event_name': 'E-FOOTBALL F24 ELITE CLUB FRIENDLY - 16 Mins Play', 'efootball': True},
+    118077: {'events': '10031502', 'event_name': 'E-FOOTBALL F24 INTERNATIONAL FRIENDLY - 16 Mins Play', 'efootball': True},
+    138202: {'events': '10034432', 'event_name': 'E-FOOTBALL F26 ELITE CLUB FRIENDLY - 16 Mins Play', 'efootball': True},
+    138646: {'events': '10034496', 'event_name': 'E-FOOTBALL F26 INTERNATIONAL FRIENDLY - 16 Mins Play', 'efootball': True},
+}
+ENABLED_RESULT_LEAGUES = tuple(LEAGUE_MAP.keys())
 
 
 def protect_local(data, decrypt=False):
     """Windows DPAPI: only the current Windows account can decrypt this file."""
     import ctypes
     from ctypes import wintypes
+
     class Blob(ctypes.Structure):
         _fields_ = [('size', wintypes.DWORD), ('data', ctypes.POINTER(ctypes.c_byte))]
+
     buffer = ctypes.create_string_buffer(data)
     source = Blob(len(data), ctypes.cast(buffer, ctypes.POINTER(ctypes.c_byte)))
     target = Blob()
@@ -37,129 +54,150 @@ def protect_local(data, decrypt=False):
         ctypes.windll.kernel32.LocalFree(target.data)
 
 
-def import_curl(path, config_path=CONFIG):
-    # Parse text only. Never execute a pasted command.
-    raw = path.read_text(encoding='utf-8-sig')
-    raw = re.sub(r'\^\r?\n', '\n', raw)
-    source = re.sub(r'\^(.)', r'\1', raw)
-    url = re.search(r'https://[^"\s]+/match', source)
-    if not url or not any(url[0].startswith(origin + '/api/v1/report/result/') for origin in ALLOWED_ORIGINS):
-        raise ValueError('File bukan request Results MSports yang didukung.')
-    headers = dict(re.findall(r'(?:--header|-H)\s+"([^:"]+):\s*((?:\\.|[^"\r\n])*)"', source))
-    headers = {k: v.replace('\\"', '"') for k, v in headers.items()}
-    cookie = re.search(r'(?:--cookie|-b)\s+"([^"\r\n]*)"', source)
-    if cookie:
-        headers['Cookie'] = cookie[1]
-    if not any(k.lower() == 'authorization' for k in headers):
-        raise ValueError('Header Authorization tidak ditemukan.')
-    allowed = {'accept', 'accept-language', 'authorization', 'content-type', 'origin',
-               'referer', 'priority', 'user-agent', 'cookie', 'sec-ch-ua',
-               'sec-ch-ua-mobile', 'sec-ch-ua-platform', 'sec-fetch-dest',
-               'sec-fetch-mode', 'sec-fetch-site'}
-    headers = {k: v for k, v in headers.items() if k.lower() in allowed}
-    config = {'url': url[0], 'headers': headers}
-    config_path.parent.mkdir(parents=True, exist_ok=True)
-    config_path.write_bytes(protect_local(json.dumps(config).encode()))
+def normalize_team(name, efootball=False):
+    clean = re.sub(r'\s+', ' ', str(name or '')).strip()
+    if not clean:
+        return ''
+    if efootball:
+        clean = re.sub(r'\s*\(V\)\s*$', '', clean, flags=re.I).strip()
+        if clean and not clean.lower().startswith('e-'):
+            clean = 'e-' + clean
+    return clean
 
 
-def load_config(config_path=CONFIG):
-    if not config_path.exists():
+def normalize_match_date(raw_date):
+    raw = str(raw_date or '').strip()
+    if not raw:
         return None
-    return json.loads(protect_local(config_path.read_bytes(), decrypt=True))
+    try:
+        dt = datetime.fromisoformat(raw.replace('Z', '+00:00'))
+    except ValueError:
+        return None
+    dt = dt.replace(tzinfo=TZ_PLUS8) if dt.tzinfo is None else dt.astimezone(TZ_PLUS8)
+    hm = (dt.hour, dt.minute, dt.second)
+    if hm == (12, 1, 0):
+        dt = dt - timedelta(minutes=1)
+    elif hm == (23, 59, 0):
+        dt = dt + timedelta(minutes=1)
+    return dt.isoformat(timespec='seconds')
 
 
-def result_payload(day, language='en-US', sport=10, utc_offset=8):
-    tz = timezone(timedelta(hours=utc_offset))
+def normalize_row(row, meta):
+    match_date = normalize_match_date(row.get('MatchDate'))
+    home = normalize_team(row.get('HomeName'), meta['efootball'])
+    away = normalize_team(row.get('AwayName'), meta['efootball'])
+    if not match_date or not home or not away:
+        return None
+
+    half_state = int(row.get('HalfState') or 0)
+    full_state = int(row.get('FullState') or 0)
+    half_score = str(row.get('HalfScore') or '').strip()
+    full_score = str(row.get('FullScore') or '').strip()
+    state_str = str(row.get('StateStr') or '').strip()
+
+    postponed = (
+        full_state in (2, 3, 4)
+        or half_state in (2, 3, 4)
+        or bool(re.search(r'refund|abandon|postpon|cancel', f'{full_score} {half_score} {state_str}', re.I))
+    )
+
+    ht_match = None if postponed or half_state != 1 else re.fullmatch(r'(\d+):(\d+)', half_score)
+    ft_match = None if postponed or full_state != 1 else re.fullmatch(r'(\d+):(\d+)', full_score)
+
+    ht_part = f'{ht_match[1]}:{ht_match[2]}' if ht_match else '0:0'
+    ft_part = f'{ft_match[1]}:{ft_match[2]}' if ft_match else '0:0'
+
     return {
-        'sport_id': sport,
-        'language_id': language,
-        'league_id': 0,
-        'from_date': datetime.combine(day, time.min, tz).isoformat(timespec='milliseconds'),
-        'to_date': datetime.combine(day, time(23, 59, 59, 999000), tz).isoformat(timespec='milliseconds'),
+        'events': meta['events'],
+        'event_name': meta['event_name'],
+        'match_date': match_date,
+        'home_name': home,
+        'away_name': away,
+        'fs_home': f'{ht_part}_{ft_part}',
+        'fs_away': '',
+        'ht_home': '',
+        'ht_away': '',
+        'st_fs': 'Y' if ft_match else 'N',
+        'st_hs': 'Y' if ht_match else 'N',
+        'st_postponed': 'Y' if postponed else 'N',
+        'st_neutral': 'Y' if row.get('IsNeutral') else 'N',
+        'no_partai': str(row.get('MatchID') or ''),
     }
 
 
-def fetch_results(payload, environ=None, opener=urlopen, config=None):
-    env = os.environ if environ is None else environ
-    required = ['MSPORTS_OPCODE', 'MSPORTS_SESSION', 'MSPORTS_BEARER']
-    missing = [key for key in required if not env.get(key, '').strip()]
-    if missing and config is None:
-        raise ValueError('Konfigurasi sesi belum lengkap: ' + ', '.join(missing))
-    opcode, session = (quote(env.get(key, '').strip(), safe='') for key in required[:2])
-    token = env.get('MSPORTS_BEARER', '').strip()
-    if token.lower().startswith('bearer '):
-        token = token[7:]
-    url = config['url'] if config else f'{ORIGIN}/api/v1/report/result/{opcode}/{session}/match'
-    if not any(url.startswith(origin + '/api/v1/report/result/') for origin in ALLOWED_ORIGINS) or not url.endswith('/match'):
-        raise ValueError('Alamat Results tidak valid.')
-    headers = config['headers'] if config else {'Authorization': 'Bearer ' + token,
-                 'Content-Type': 'application/json', 'Accept': 'application/json',
-                 'Origin': ORIGIN, 'Referer': ORIGIN + '/app/v2/index.html'}
-    body = json.dumps(payload).encode('utf-8')
+def fetch_league_results(report_date, league_id, opener=urlopen):
+    body = urlencode({
+        'Method': 'GetSportResult',
+        'ReportDate': report_date,
+        'ReportDateTo': '',
+        'SportID': '1',
+        'LeagueID': str(league_id),
+        'OrMode': '0',
+    }).encode('utf-8')
+    headers = {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        'Referer': REFERER,
+        'X-Requested-With': 'XMLHttpRequest',
+        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+        'Accept': 'application/json, text/javascript, */*; q=0.01',
+    }
     for attempt in range(2):
-        request = Request(url, data=body, method='POST', headers=headers)
+        request = Request(ENDPOINT, data=body, method='POST', headers=headers)
         try:
-            with opener(request, timeout=20) as response:
-                result = json.load(response)
+            with opener(request, timeout=25) as response:
+                result = json.loads(response.read().decode('utf-8-sig'))
             break
         except HTTPError as error:
-            # Never print the request URL: it contains the session identifier.
-            if error.code in (401, 403):
-                raise ValueError(f'API menolak sesi (HTTP {error.code}); perbarui sesi login.') from None
-            else:
-                raise ValueError(f'API mengembalikan HTTP {error.code}.') from None
-        except (URLError, TimeoutError):
+            raise ValueError(f'API mengembalikan HTTP {error.code}.') from None
+        except (URLError, TimeoutError, OSError):
             if attempt == 0:
-                import time as _time
                 _time.sleep(0.5)
                 continue
             raise ValueError('Koneksi ke API Results gagal atau timeout.') from None
         except (ValueError, UnicodeError):
             raise ValueError('Respons API bukan JSON yang valid.') from None
-    if not isinstance(result, dict) or str(result.get('status')) != '1':
-        raise ValueError('API belum mengembalikan hasil sukses (status bukan 1).')
-    if not isinstance(result.get('data'), list):
+    if not isinstance(result, list):
         raise ValueError('Struktur data Results berubah; respons tidak disimpan.')
     return result
 
 
-# Enabled leagues for Results ingestion (includes League 15, 16, 20, Vietnam, and E-Football).
-ENABLED_RESULT_LEAGUES = (10026214, 10031403, 10026211, 10031619, 10031501, 10031502, 10034432, 10034496)
-
-
-def fetch_enabled_results(payload, config=None, fetcher=fetch_results):
-    from concurrent.futures import ThreadPoolExecutor
+def fetch_enabled_results(day, opener=urlopen):
+    report_date = day.strftime('%d/%m/%Y')
     with ThreadPoolExecutor(max_workers=min(4, len(ENABLED_RESULT_LEAGUES))) as pool:
-        results = list(pool.map(
-            lambda league_id: (league_id, fetcher({**payload, 'league_id': league_id}, config=config)),
+        fetched = list(pool.map(
+            lambda league_id: (league_id, fetch_league_results(report_date, league_id, opener=opener)),
             ENABLED_RESULT_LEAGUES,
         ))
-    combined = None
     rows = []
-    for league_id, result in results:
-        if combined is None:
-            combined = {**result, 'data': rows}
-        rows.extend(row for row in result['data'] if str(row.get('events')) == str(league_id))
-    return combined
+    for league_id, items in fetched:
+        meta = LEAGUE_MAP[league_id]
+        for raw_row in items:
+            if not isinstance(raw_row, dict):
+                continue
+            normalized = normalize_row(raw_row, meta)
+            if normalized is not None:
+                rows.append(normalized)
+    return {
+        'status': 1,
+        'source': '2bcbet',
+        'report_date': report_date,
+        'data': rows,
+    }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--date', type=date.fromisoformat,
-                        default=datetime.now(timezone(timedelta(hours=8))).date())
+                        default=datetime.now(TZ_PLUS8).date())
     parser.add_argument('--language', default='en-US')
-    parser.add_argument('--sport', type=int, default=10)
+    parser.add_argument('--sport', type=int, default=1)
     parser.add_argument('--utc-offset', type=int, choices=range(-12, 15), default=8)
     default_dir = Path(os.environ.get('LOCALAPPDATA', str(Path.home()))) / 'Sabaraja' / 'results'
     parser.add_argument('--output', type=Path, default=None)
     parser.add_argument('--session-file', type=Path, default=CONFIG)
-    parser.add_argument('--import-curl', type=Path, help='Impor sesi cURL ke konfigurasi Windows terenkripsi')
     args = parser.parse_args()
     try:
-        if args.import_curl:
-            import_curl(args.import_curl, args.session_file)
-            print('Konfigurasi sesi disimpan terenkripsi untuk akun Windows ini.')
-        data = fetch_enabled_results(result_payload(args.date, args.language, args.sport, args.utc_offset), config=load_config(args.session_file))
+        data = fetch_enabled_results(args.date)
         output = args.output or default_dir / f'msports-{args.date}.json'
         output.parent.mkdir(parents=True, exist_ok=True)
         temporary = output.with_suffix(output.suffix + '.tmp')

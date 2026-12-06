@@ -37,7 +37,8 @@ while (($values=fgetcsv($fh)) !== false) {
 }
 flock($fh, LOCK_UN); fclose($fh);
 $names=array_keys($leagues); natcasesort($names); $names=array_values($names);
-$directory=getenv('SABARAJA_RESULTS_DIR') ?: '';
+require_once __DIR__ . '/results-2bcbet-lib.php';
+$directory=results2bcbetDir();
 $result=[];
 foreach ($days as $date=>$counts) {
     $previous=(new DateTimeImmutable($date,$zone))->modify('-1 day')->format('Y-m-d');

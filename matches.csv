@@ -293974,3 +293974,619 @@ id,match_time,home_team,away_team,league,fh_home,fh_away,ft_home,ft_away,created
 303386,"2026-12-07 21:00:00","Czech Republic (V)","Russia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,2,1,"2026-12-07 14:43:02","2026-12-07 14:43:02",+08:00
 303387,"2026-12-07 21:15:00","Hong Linh Ha Tinh (V)","Ho Chi Minh City FC (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",2,0,2,0,"2026-12-07 14:43:02","2026-12-07 14:43:02",+08:00
 303388,"2026-12-07 21:15:00","Ha Noi FC (V)","Song Lam Nghe An (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,1,0,1,"2026-12-07 14:43:02","2026-12-07 14:43:02",+08:00
+303389,"2026-12-08 00:00:00","Atalanta (V)","Paris Saint Germain (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,1,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303390,"2026-12-08 00:00:00","Napoli (V)","Real Madrid (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,2,2,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303391,"2026-12-08 00:15:00","AS Monaco (V)","Valencia CF (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303392,"2026-12-08 00:15:00","Liverpool (V)","Tottenham Hotspur (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303393,"2026-12-08 00:30:00","Arminia Bielefeld (V)","Everton (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303394,"2026-12-08 00:30:00","Girondins de Bordeaux (V)","Olympique Lyonnais (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,2,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303395,"2026-12-08 00:30:00","Bayern Munchen (V)","Chelsea (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303396,"2026-12-08 00:30:00","Leicester City (V)","Manchester City (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,2,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303397,"2026-12-08 00:30:00","Arsenal (V)","FSV Mainz 05 (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303398,"2026-12-08 00:30:00","Lille OSC (V)","Atletico de Madrid (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303399,"2026-12-08 00:45:00","Udinese (V)","Paris Saint Germain (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,2,0,4,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303400,"2026-12-08 00:45:00","Barcelona (V)","FC Koln (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,1,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303401,"2026-12-08 01:00:00","Napoli (V)","Sevilla (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303402,"2026-12-08 01:00:00","Manchester United (V)","Atalanta (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303403,"2026-12-08 01:15:00","Bayer 04 Leverkusen (V)","Bayern Munchen (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303404,"2026-12-08 01:15:00","FSV Mainz 05 (V)","Liverpool (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303405,"2026-12-08 01:30:00","Real Sociedad (V)","Everton (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303406,"2026-12-08 01:30:00","Manchester City (V)","Paris Saint Germain (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303407,"2026-12-08 01:45:00","Borussia Dortmund (V)","Inter Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303408,"2026-12-08 01:45:00","Valencia CF (V)","AS Roma (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,2,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303409,"2026-12-08 02:00:00","Olympique de Marseille (V)","Juventus (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303410,"2026-12-08 02:00:00","Bayern Munchen (V)","Napoli (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303411,"2026-12-08 02:15:00","Sevilla (V)","Tottenham Hotspur (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303412,"2026-12-08 02:15:00","Lazio (V)","Real Sociedad (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303413,"2026-12-08 02:30:00","Borussia Dortmund (V)","Arminia Bielefeld (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",3,1,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303414,"2026-12-08 02:30:00","AC Milan (V)","Manchester City (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,1,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303415,"2026-12-08 02:45:00","FC Koln (V)","Torino (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303416,"2026-12-08 02:45:00","Barcelona (V)","Chelsea (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,1,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303417,"2026-12-08 03:00:00","Arsenal (V)","Olympique de Marseille (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303418,"2026-12-08 03:00:00","Real Sociedad (V)","AS Roma (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,4,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303419,"2026-12-08 03:15:00","Manchester United (V)","Liverpool (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,1,2,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303420,"2026-12-08 03:15:00","Paris Saint Germain (V)","Sevilla (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303421,"2026-12-08 03:30:00","Getafe CF (V)","Atletico de Madrid (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303422,"2026-12-08 03:30:00","Torino (V)","Tottenham Hotspur (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303423,"2026-12-08 03:45:00","Lille OSC (V)","Barcelona (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,3,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303424,"2026-12-08 03:45:00","Everton (V)","Juventus (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,2,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303425,"2026-12-08 04:00:00","AS Roma (V)","Bayer 04 Leverkusen (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303426,"2026-12-08 04:00:00","Liverpool (V)","Napoli (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,4,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303427,"2026-12-08 04:15:00","Manchester United (V)","AC Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303428,"2026-12-08 04:15:00","Atalanta (V)","Bayern Munchen (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303429,"2026-12-08 04:30:00","Arminia Bielefeld (V)","Atletico de Madrid (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,2,0,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303430,"2026-12-08 04:30:00","Juventus (V)","Barcelona (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303431,"2026-12-08 04:45:00","Paris Saint Germain (V)","Valencia CF (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303432,"2026-12-08 04:45:00","AS Monaco (V)","AS Roma (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,2,4,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303433,"2026-12-08 05:00:00","CA Osasuna (V)","Lazio (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,2,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303434,"2026-12-08 05:00:00","Everton (V)","Inter Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303435,"2026-12-08 05:15:00","Chelsea (V)","Getafe CF (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303436,"2026-12-08 05:15:00","Arsenal (V)","Real Sociedad (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303437,"2026-12-08 05:30:00","Barcelona (V)","Torino (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303438,"2026-12-08 05:30:00","Atletico de Madrid (V)","AS Roma (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,2,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303439,"2026-12-08 05:45:00","Manchester City (V)","Juventus (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,2,4,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303440,"2026-12-08 05:45:00","Sevilla (V)","Tottenham Hotspur (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,1,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303441,"2026-12-08 06:00:00","Bayern Munchen (V)","Lazio (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,2,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303442,"2026-12-08 06:00:00","Chelsea (V)","Leicester City (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303443,"2026-12-08 06:00:00","Everton (V)","AC Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303444,"2026-12-08 06:00:00","CA Osasuna (V)","Arsenal (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303445,"2026-12-08 06:00:00","Inter Milan (V)","FSV Mainz 05 (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303446,"2026-12-08 06:00:00","Borussia Dortmund (V)","Liverpool (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,3,1,5,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303447,"2026-12-08 06:15:00","Girondins de Bordeaux (V)","Lille OSC (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303448,"2026-12-08 06:15:00","Arminia Bielefeld (V)","Real Sociedad (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303449,"2026-12-08 06:30:00","AS Roma (V)","Manchester United (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303450,"2026-12-08 06:30:00","Barcelona (V)","Valencia CF (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,3,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303451,"2026-12-08 06:45:00","Real Madrid (V)","Torino (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303452,"2026-12-08 06:45:00","Napoli (V)","Tottenham Hotspur (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303453,"2026-12-08 07:00:00","Olympique Lyonnais (V)","AS Monaco (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303454,"2026-12-08 07:00:00","Olympique de Marseille (V)","Juventus (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303455,"2026-12-08 07:00:00","Arsenal (V)","Lazio (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303456,"2026-12-08 07:00:00","Chelsea (V)","Bayer 04 Leverkusen (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",3,2,3,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303457,"2026-12-08 07:00:00","Bayern Munchen (V)","Udinese (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303458,"2026-12-08 07:00:00","Liverpool (V)","Sevilla (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,2,2,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303459,"2026-12-08 07:15:00","CA Osasuna (V)","Getafe CF (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303460,"2026-12-08 07:15:00","Real Sociedad (V)","AC Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303461,"2026-12-08 07:30:00","Paris Saint Germain (V)","Inter Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,3,2,4,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303462,"2026-12-08 07:30:00","Arminia Bielefeld (V)","Everton (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,4,0,5,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303463,"2026-12-08 07:45:00","FC Koln (V)","Manchester City (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303464,"2026-12-08 07:45:00","Atalanta (V)","AS Monaco (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303465,"2026-12-08 08:00:00","Juventus (V)","FSV Mainz 05 (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303466,"2026-12-08 08:00:00","Barcelona (V)","Lille OSC (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303467,"2026-12-08 08:00:00","Atletico de Madrid (V)","Liverpool (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303468,"2026-12-08 08:00:00","Leicester City (V)","Bayer 04 Leverkusen (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,1,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303469,"2026-12-08 08:00:00","Bayern Munchen (V)","Arsenal (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303470,"2026-12-08 08:00:00","Torino (V)","AS Roma (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303471,"2026-12-08 08:15:00","Napoli (V)","Olympique de Marseille (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,4,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303472,"2026-12-08 08:15:00","Real Madrid (V)","Real Sociedad (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303473,"2026-12-08 08:30:00","Tottenham Hotspur (V)","Manchester United (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,1,4,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303474,"2026-12-08 08:30:00","Manchester City (V)","Paris Saint Germain (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,4,3,6,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303475,"2026-12-08 08:45:00","Sevilla (V)","Valencia CF (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303476,"2026-12-08 08:45:00","Lazio (V)","Everton (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,3,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303477,"2026-12-08 09:00:00","AS Monaco (V)","Udinese (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303478,"2026-12-08 09:00:00","Atletico de Madrid (V)","Inter Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303479,"2026-12-08 09:00:00","Liverpool (V)","Torino (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,3,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303480,"2026-12-08 09:00:00","FSV Mainz 05 (V)","Arminia Bielefeld (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303481,"2026-12-08 09:00:00","Bayern Munchen (V)","FC Koln (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303482,"2026-12-08 09:00:00","AS Roma (V)","Olympique de Marseille (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,2,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303483,"2026-12-08 09:15:00","Napoli (V)","AC Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303484,"2026-12-08 09:15:00","Getafe CF (V)","Borussia Dortmund (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303485,"2026-12-08 09:30:00","Paris Saint Germain (V)","Atalanta (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303486,"2026-12-08 09:30:00","Barcelona (V)","Chelsea (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303487,"2026-12-08 09:45:00","Bayer 04 Leverkusen (V)","CA Osasuna (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303488,"2026-12-08 09:45:00","Juventus (V)","Manchester United (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303489,"2026-12-08 10:00:00","Sevilla (V)","Leicester City (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303490,"2026-12-08 10:00:00","Manchester City (V)","Lazio (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,2,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303491,"2026-12-08 10:00:00","Arsenal (V)","FSV Mainz 05 (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303492,"2026-12-08 10:00:00","Liverpool (V)","Real Madrid (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,2,2,5,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303493,"2026-12-08 10:00:00","AS Monaco (V)","Bayern Munchen (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,3,1,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303494,"2026-12-08 10:00:00","AS Roma (V)","Udinese (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303495,"2026-12-08 10:15:00","Olympique de Marseille (V)","Tottenham Hotspur (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303496,"2026-12-08 10:15:00","AC Milan (V)","Borussia Dortmund (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303497,"2026-12-08 10:30:00","Barcelona (V)","Arminia Bielefeld (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,3,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303498,"2026-12-08 10:30:00","Napoli (V)","Chelsea (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303499,"2026-12-08 10:45:00","Juventus (V)","Inter Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303500,"2026-12-08 10:45:00","FC Koln (V)","Atalanta (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303501,"2026-12-08 11:00:00","Real Sociedad (V)","Bayer 04 Leverkusen (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303502,"2026-12-08 11:00:00","Leicester City (V)","Manchester City (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,2,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303503,"2026-12-08 11:00:00","Olympique Lyonnais (V)","Paris Saint Germain (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303504,"2026-12-08 11:00:00","Manchester United (V)","CA Osasuna (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,4,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303505,"2026-12-08 11:00:00","Everton (V)","Liverpool (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,4,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303506,"2026-12-08 11:00:00","Arsenal (V)","Real Madrid (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303507,"2026-12-08 11:15:00","FSV Mainz 05 (V)","Tottenham Hotspur (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303508,"2026-12-08 11:15:00","Olympique de Marseille (V)","Sevilla (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303509,"2026-12-08 11:30:00","Lille OSC (V)","Lazio (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303510,"2026-12-08 11:30:00","Borussia Dortmund (V)","Inter Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,3,1,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303511,"2026-12-08 11:45:00","Napoli (V)","AS Roma (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",3,0,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303512,"2026-12-08 11:45:00","CA Osasuna (V)","Bayern Munchen (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303513,"2026-12-08 12:00:00","Juventus (V)","Barcelona (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303514,"2026-12-08 12:00:00","Manchester City (V)","Getafe CF (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303515,"2026-12-08 12:00:00","Torino (V)","Paris Saint Germain (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,2,2,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303516,"2026-12-08 12:00:00","Chelsea (V)","Bayer 04 Leverkusen (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303517,"2026-12-08 12:00:00","Sevilla (V)","Manchester United (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303518,"2026-12-08 12:00:00","Real Sociedad (V)","AC Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303519,"2026-12-08 12:15:00","Arsenal (V)","Udinese (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,1,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303520,"2026-12-08 12:15:00","AS Monaco (V)","Valencia CF (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303521,"2026-12-08 12:30:00","CA Osasuna (V)","Lazio (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303522,"2026-12-08 12:30:00","Everton (V)","Lille OSC (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303523,"2026-12-08 12:30:00","Borussia Dortmund (V)","Leicester City (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303524,"2026-12-08 12:30:00","FSV Mainz 05 (V)","Atalanta (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,2,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303525,"2026-12-08 12:45:00","Torino (V)","Real Madrid (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,2,3,5,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303526,"2026-12-08 12:45:00","Real Sociedad (V)","Napoli (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303527,"2026-12-08 13:00:00","Barcelona (V)","Manchester City (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303528,"2026-12-08 13:00:00","Inter Milan (V)","Olympique de Marseille (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303529,"2026-12-08 13:00:00","AS Roma (V)","Getafe CF (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303530,"2026-12-08 13:00:00","Bayern Munchen (V)","Arsenal (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,3,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303531,"2026-12-08 13:00:00","Juventus (V)","Chelsea (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",3,0,4,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303532,"2026-12-08 13:00:00","Sevilla (V)","Tottenham Hotspur (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303533,"2026-12-08 13:15:00","Paris Saint Germain (V)","Everton (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,3,3,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303534,"2026-12-08 13:15:00","Arminia Bielefeld (V)","FC Koln (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303535,"2026-12-08 13:30:00","Valencia CF (V)","AC Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,2,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303536,"2026-12-08 13:30:00","Torino (V)","Udinese (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303537,"2026-12-08 13:30:00","Atletico de Madrid (V)","Lazio (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303538,"2026-12-08 13:30:00","Olympique Lyonnais (V)","AS Monaco (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303539,"2026-12-08 13:30:00","Leicester City (V)","Bayer 04 Leverkusen (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303540,"2026-12-08 13:30:00","Real Sociedad (V)","CA Osasuna (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303541,"2026-12-08 13:45:00","Manchester City (V)","Arsenal (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303542,"2026-12-08 13:45:00","Chelsea (V)","Lille OSC (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303543,"2026-12-08 14:00:00","Napoli (V)","Real Madrid (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303544,"2026-12-08 14:00:00","Getafe CF (V)","Tottenham Hotspur (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303545,"2026-12-08 14:00:00","Inter Milan (V)","FSV Mainz 05 (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303546,"2026-12-08 14:00:00","Girondins de Bordeaux (V)","Paris Saint Germain (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303547,"2026-12-08 14:15:00","Juventus (V)","Torino (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303548,"2026-12-08 14:15:00","Barcelona (V)","Valencia CF (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303549,"2026-12-08 14:30:00","Bayer 04 Leverkusen (V)","AC Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303550,"2026-12-08 14:30:00","Atletico de Madrid (V)","Manchester United (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,2,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303551,"2026-12-08 14:30:00","AS Roma (V)","Real Sociedad (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303552,"2026-12-08 14:30:00","Manchester City (V)","Lille OSC (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,2,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303553,"2026-12-08 14:30:00","Arsenal (V)","Lazio (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303554,"2026-12-08 14:30:00","Olympique Lyonnais (V)","Olympique de Marseille (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303555,"2026-12-08 14:45:00","CA Osasuna (V)","Chelsea (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303556,"2026-12-08 14:45:00","Leicester City (V)","Sevilla (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303557,"2026-12-08 15:00:00","Bayern Munchen (V)","FC Koln (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303558,"2026-12-08 15:00:00","Udinese (V)","Liverpool (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",5,1,6,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303559,"2026-12-08 15:00:00","Everton (V)","Juventus (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,3,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303560,"2026-12-08 15:00:00","Paris Saint Germain (V)","Napoli (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,3,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303561,"2026-12-08 15:00:00","Barcelona (V)","Torino (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303562,"2026-12-08 15:00:00","Valencia CF (V)","Tottenham Hotspur (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,2,4,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303563,"2026-12-08 15:15:00","Real Madrid (V)","Manchester City (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303564,"2026-12-08 15:15:00","AS Monaco (V)","Arminia Bielefeld (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303565,"2026-12-08 15:30:00","Getafe CF (V)","Atletico de Madrid (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303566,"2026-12-08 15:30:00","AS Roma (V)","Olympique de Marseille (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303567,"2026-12-08 15:30:00","FSV Mainz 05 (V)","Lazio (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303568,"2026-12-08 15:30:00","Manchester United (V)","Inter Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303569,"2026-12-08 15:45:00","FC Koln (V)","Liverpool (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303570,"2026-12-08 15:45:00","Real Sociedad (V)","Everton (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,2,2,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303571,"2026-12-08 16:00:00","Juventus (V)","Arsenal (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303572,"2026-12-08 16:00:00","Chelsea (V)","Barcelona (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303573,"2026-12-08 16:00:00","Atalanta (V)","Bayern Munchen (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,1,2,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303574,"2026-12-08 16:00:00","Manchester City (V)","Bayer 04 Leverkusen (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303575,"2026-12-08 16:00:00","AS Monaco (V)","Valencia CF (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303576,"2026-12-08 16:00:00","Arminia Bielefeld (V)","Udinese (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,2,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303577,"2026-12-08 16:15:00","Borussia Dortmund (V)","Leicester City (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303578,"2026-12-08 16:15:00","AC Milan (V)","AS Roma (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303579,"2026-12-08 16:30:00","Lille OSC (V)","Olympique Lyonnais (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303580,"2026-12-08 16:30:00","CA Osasuna (V)","Inter Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303581,"2026-12-08 16:30:00","FC Koln (V)","Torino (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303582,"2026-12-08 16:30:00","FSV Mainz 05 (V)","Liverpool (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,2,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303583,"2026-12-08 16:30:00","Manchester United (V)","Paris Saint Germain (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303584,"2026-12-08 16:30:00","Real Madrid (V)","Everton (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303585,"2026-12-08 16:45:00","Bayern Munchen (V)","Real Sociedad (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,3,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303586,"2026-12-08 16:45:00","Atalanta (V)","Manchester City (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303587,"2026-12-08 17:00:00","Arsenal (V)","Bayer 04 Leverkusen (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303588,"2026-12-08 17:00:00","Juventus (V)","Borussia Dortmund (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303589,"2026-12-08 17:00:00","Napoli (V)","Sevilla (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303590,"2026-12-08 17:00:00","Udinese (V)","Barcelona (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303591,"2026-12-08 17:00:00","AS Monaco (V)","Olympique de Marseille (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,2,3,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303592,"2026-12-08 17:00:00","Leicester City (V)","AS Roma (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303593,"2026-12-08 17:15:00","FC Koln (V)","Getafe CF (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303594,"2026-12-08 17:15:00","Liverpool (V)","AC Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303595,"2026-12-08 17:30:00","Tottenham Hotspur (V)","Inter Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303596,"2026-12-08 17:30:00","Arminia Bielefeld (V)","Real Sociedad (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303597,"2026-12-08 17:30:00","FSV Mainz 05 (V)","Bayern Munchen (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,2,2,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303598,"2026-12-08 17:30:00","Paris Saint Germain (V)","Valencia CF (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303599,"2026-12-08 17:30:00","Everton (V)","Chelsea (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,2,4,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303600,"2026-12-08 17:30:00","Manchester United (V)","Atalanta (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,2,0,4,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303601,"2026-12-08 17:45:00","Real Madrid (V)","Lille OSC (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,1,4,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303602,"2026-12-08 17:45:00","Barcelona (V)","Olympique de Marseille (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303603,"2026-12-08 18:00:00","Juventus (V)","Getafe CF (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303604,"2026-12-08 18:00:00","AC Milan (V)","FC Koln (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303605,"2026-12-08 18:00:00","AS Monaco (V)","Lazio (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303606,"2026-12-08 18:00:00","Atletico de Madrid (V)","CA Osasuna (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303607,"2026-12-08 18:15:00","Borussia Dortmund (V)","Paris Saint Germain (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,2,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303608,"2026-12-08 18:15:00","Torino (V)","Real Sociedad (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303609,"2026-12-08 18:30:00","Arminia Bielefeld (V)","Everton (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303610,"2026-12-08 18:30:00","Bayern Munchen (V)","Udinese (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303611,"2026-12-08 18:30:00","Olympique de Marseille (V)","Inter Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303612,"2026-12-08 18:30:00","Tottenham Hotspur (V)","Liverpool (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303613,"2026-12-08 18:45:00","Valencia CF (V)","AC Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303614,"2026-12-08 18:45:00","FC Koln (V)","Leicester City (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303615,"2026-12-08 19:00:00","Girondins de Bordeaux (V)","Lille OSC (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303616,"2026-12-08 19:00:00","Getafe CF (V)","Atalanta (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,2,3,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303617,"2026-12-08 19:00:00","CA Osasuna (V)","Sevilla (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,2,3,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303618,"2026-12-08 19:00:00","Chelsea (V)","Manchester United (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303619,"2026-12-08 19:15:00","Real Madrid (V)","Manchester City (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303620,"2026-12-08 19:15:00","FSV Mainz 05 (V)","Arsenal (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303621,"2026-12-08 19:30:00","Everton (V)","Inter Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,2,2,4,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303622,"2026-12-08 19:30:00","Olympique de Marseille (V)","Tottenham Hotspur (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303623,"2026-12-08 19:45:00","AC Milan (V)","AS Roma (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303624,"2026-12-08 19:45:00","Arminia Bielefeld (V)","CA Osasuna (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303625,"2026-12-08 20:00:00","Manchester City (V)","Chelsea (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303626,"2026-12-08 20:00:00","Bayer 04 Leverkusen (V)","Real Madrid (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,2,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303627,"2026-12-08 20:00:00","Leicester City (V)","Sevilla (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,2,0,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303628,"2026-12-08 20:00:00","FSV Mainz 05 (V)","Atalanta (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303629,"2026-12-08 20:15:00","Atletico de Madrid (V)","Manchester United (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303630,"2026-12-08 20:15:00","Everton (V)","Udinese (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303631,"2026-12-08 12:00:00","Hungary (V)","Croatia (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,3,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303632,"2026-12-08 12:00:00","USA (V)","Wales (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,1,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303633,"2026-12-08 12:15:00","Czech Republic (V)","Mexico (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,1,3,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303634,"2026-12-08 12:15:00","Sweden (V)","Italy (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,3,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303635,"2026-12-08 12:30:00","Denmark (V)","Romania (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303636,"2026-12-08 12:30:00","Spain (V)","Belgium (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,3,1,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303637,"2026-12-08 12:45:00","Hungary (V)","Norway (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,4,1,6,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303638,"2026-12-08 12:45:00","England (V)","Portugal (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",4,0,4,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303639,"2026-12-08 13:00:00","Ghana (V)","Mexico (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303640,"2026-12-08 13:00:00","Argentina (V)","Scotland (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",2,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303641,"2026-12-08 13:15:00","Italy (V)","Romania (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",2,0,3,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303642,"2026-12-08 13:15:00","Germany (V)","Poland (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303643,"2026-12-08 13:30:00","Portugal (V)","Belgium (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,2,1,4,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303644,"2026-12-08 13:30:00","Hungary (V)","New Zealand (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303645,"2026-12-08 13:45:00","Mexico (V)","Scotland (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,1,6,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303646,"2026-12-08 13:45:00","Netherlands (V)","Ukraine (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,2,0,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303647,"2026-12-08 14:00:00","Sweden (V)","USA (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303648,"2026-12-08 14:00:00","Norway (V)","Argentina (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,1,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303649,"2026-12-08 14:15:00","Finland (V)","Morocco (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303650,"2026-12-08 14:15:00","Ghana (V)","Spain (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,3,0,5,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303651,"2026-12-08 14:30:00","Netherlands (V)","France (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",3,1,4,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303652,"2026-12-08 14:30:00","Qatar (V)","Wales (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303653,"2026-12-08 14:45:00","Czech Republic (V)","Portugal (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,1,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303654,"2026-12-08 14:45:00","Italy (V)","Croatia (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303655,"2026-12-08 15:00:00","Hungary (V)","Romania (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,2,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303656,"2026-12-08 15:00:00","Finland (V)","Ghana (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303657,"2026-12-08 15:15:00","Wales (V)","Denmark (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303658,"2026-12-08 15:15:00","USA (V)","Mexico (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303659,"2026-12-08 15:30:00","Croatia (V)","Poland (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303660,"2026-12-08 15:30:00","Germany (V)","Italy (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",2,0,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303661,"2026-12-08 15:45:00","Czech Republic (V)","Scotland (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303662,"2026-12-08 15:45:00","Morocco (V)","England (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303663,"2026-12-08 16:00:00","Argentina (V)","Portugal (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",2,0,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303664,"2026-12-08 16:00:00","Finland (V)","New Zealand (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303665,"2026-12-08 16:15:00","France (V)","Ukraine (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303666,"2026-12-08 16:15:00","Qatar (V)","Romania (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303667,"2026-12-08 16:30:00","Denmark (V)","Belgium (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303668,"2026-12-08 16:30:00","Ghana (V)","Sweden (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303669,"2026-12-08 16:45:00","New Zealand (V)","Wales (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303670,"2026-12-08 16:45:00","Spain (V)","Norway (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303671,"2026-12-08 17:00:00","Portugal (V)","Ukraine (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,0,3,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303672,"2026-12-08 17:00:00","Croatia (V)","Argentina (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",3,1,4,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303673,"2026-12-08 17:15:00","Italy (V)","Mexico (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303674,"2026-12-08 17:15:00","Germany (V)","Poland (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303675,"2026-12-08 17:30:00","Hungary (V)","Norway (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303676,"2026-12-08 17:30:00","Scotland (V)","Finland (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303677,"2026-12-08 17:45:00","England (V)","Denmark (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",3,2,4,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303678,"2026-12-08 17:45:00","Spain (V)","Croatia (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303679,"2026-12-08 18:00:00","Belgium (V)","Sweden (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,2,2,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303680,"2026-12-08 18:00:00","Germany (V)","Morocco (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303681,"2026-12-08 18:15:00","Poland (V)","Wales (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303682,"2026-12-08 18:15:00","Ghana (V)","Portugal (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303683,"2026-12-08 18:30:00","France (V)","Scotland (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303684,"2026-12-08 18:30:00","Romania (V)","Croatia (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303685,"2026-12-08 18:45:00","Qatar (V)","Finland (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,3,0,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303686,"2026-12-08 18:45:00","Norway (V)","Netherlands (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303687,"2026-12-08 19:00:00","New Zealand (V)","Czech Republic (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303688,"2026-12-08 19:00:00","USA (V)","Denmark (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303689,"2026-12-08 19:15:00","Spain (V)","Poland (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,3,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303690,"2026-12-08 19:15:00","Scotland (V)","Mexico (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303691,"2026-12-08 19:30:00","Portugal (V)","England (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303692,"2026-12-08 19:30:00","Argentina (V)","Ukraine (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303693,"2026-12-08 19:45:00","Czech Republic (V)","Qatar (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303694,"2026-12-08 19:45:00","Belgium (V)","Romania (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303695,"2026-12-08 20:00:00","Norway (V)","Croatia (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,0,3,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303696,"2026-12-08 20:00:00","Scotland (V)","Poland (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303697,"2026-12-08 20:15:00","Germany (V)","Sweden (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303698,"2026-12-08 20:15:00","Netherlands (V)","Argentina (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303699,"2026-12-08 00:00:00","Qatar (V)","Israel (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,2,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303700,"2026-12-08 00:00:00","Ukraine (V)","USA (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303701,"2026-12-08 00:15:00","Egypt (V)","Costa Rica (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,2,1,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303702,"2026-12-08 00:15:00","Brazil (V)","Belgium (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303703,"2026-12-08 00:30:00","Denmark (V)","Austria (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,2,2,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303704,"2026-12-08 00:30:00","China (V)","Australia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,2,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303705,"2026-12-08 00:45:00","Cyprus (V)","Belarus (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303706,"2026-12-08 00:45:00","Netherlands (V)","Bosnia-Herzegovina (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303707,"2026-12-08 01:00:00","Colombia (V)","Greece (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303708,"2026-12-08 01:00:00","New Zealand (V)","Burkina Faso (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303709,"2026-12-08 01:15:00","Norway (V)","Argentina (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303710,"2026-12-08 01:15:00","Belgium (V)","Austria (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303711,"2026-12-08 01:30:00","Switzerland (V)","Algeria (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303712,"2026-12-08 01:30:00","USA (V)","Wales (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,0,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303713,"2026-12-08 01:45:00","Slovakia (V)","Netherlands (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,2,1,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303714,"2026-12-08 01:45:00","Tunisia (V)","Ukraine (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303715,"2026-12-08 02:00:00","Austria (V)","Argentina (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303716,"2026-12-08 02:00:00","Jordan (V)","Iraq (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303717,"2026-12-08 02:15:00","Bosnia-Herzegovina (V)","Spain (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,2,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303718,"2026-12-08 02:15:00","Israel (V)","Romania (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303719,"2026-12-08 02:30:00","Slovenia (V)","Croatia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303720,"2026-12-08 02:30:00","Greece (V)","Paraguay (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,2,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303721,"2026-12-08 02:45:00","Philippines (V)","Oman (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303722,"2026-12-08 02:45:00","South Africa (V)","China (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303723,"2026-12-08 03:00:00","Egypt (V)","Qatar (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303724,"2026-12-08 03:00:00","Korea Republic (V)","Mali (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",3,1,3,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303725,"2026-12-08 03:15:00","Nigeria (V)","Slovakia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303726,"2026-12-08 03:15:00","Slovenia (V)","Uruguay (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303727,"2026-12-08 03:30:00","Switzerland (V)","Norway (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303728,"2026-12-08 03:30:00","Kuwait (V)","Pakistan (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303729,"2026-12-08 03:45:00","Italy (V)","Germany (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,2,0,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303730,"2026-12-08 03:45:00","Denmark (V)","Austria (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,2,0,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303731,"2026-12-08 04:00:00","Bulgaria (V)","Israel (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,2,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303732,"2026-12-08 04:00:00","Algeria (V)","Ukraine (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303733,"2026-12-08 04:15:00","Argentina (V)","Russia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303734,"2026-12-08 04:15:00","France (V)","Portugal (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",4,2,5,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303735,"2026-12-08 04:30:00","Georgia (V)","South Africa (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303736,"2026-12-08 04:30:00","Burkina Faso (V)","China (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,2,3,4,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303737,"2026-12-08 04:45:00","Armenia (V)","Cyprus (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,1,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303738,"2026-12-08 04:45:00","Mexico (V)","Netherlands (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,2,4,4,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303739,"2026-12-08 05:00:00","Australia (V)","Saudi Arabia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303740,"2026-12-08 05:00:00","India (V)","Philippines (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",3,0,3,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303741,"2026-12-08 05:15:00","Egypt (V)","Costa Rica (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303742,"2026-12-08 05:15:00","Tunisia (V)","Ukraine (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303743,"2026-12-08 05:30:00","Jordan (V)","Thailand (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303744,"2026-12-08 05:30:00","Paraguay (V)","Colombia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,3,0,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303745,"2026-12-08 05:45:00","USA (V)","Greece (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303746,"2026-12-08 05:45:00","Poland (V)","England (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303747,"2026-12-08 06:00:00","Spain (V)","Germany (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303748,"2026-12-08 06:00:00","Mexico (V)","Bosnia-Herzegovina (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303749,"2026-12-08 06:15:00","Portugal (V)","Croatia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,3,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303750,"2026-12-08 06:15:00","Denmark (V)","Netherlands (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,2,2,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303751,"2026-12-08 06:30:00","Belarus (V)","Canada (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303752,"2026-12-08 06:30:00","Switzerland (V)","Nigeria (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303753,"2026-12-08 06:45:00","Finland (V)","Qatar (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303754,"2026-12-08 06:45:00","Wales (V)","Paraguay (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303755,"2026-12-08 07:00:00","Brazil (V)","Italy (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303756,"2026-12-08 07:00:00","Algeria (V)","Norway (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303757,"2026-12-08 07:15:00","Burkina Faso (V)","South Africa (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,2,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303758,"2026-12-08 07:15:00","Tunisia (V)","Hungary (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303759,"2026-12-08 07:30:00","Kuwait (V)","India (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303760,"2026-12-08 07:30:00","Armenia (V)","Georgia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303761,"2026-12-08 07:45:00","Costa Rica (V)","Romania (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303762,"2026-12-08 07:45:00","Indonesia (V)","Jordan (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303763,"2026-12-08 08:00:00","Spain (V)","Belgium (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,2,1,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303764,"2026-12-08 08:00:00","China (V)","Canada (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,3,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303765,"2026-12-08 08:15:00","Russia (V)","Ukraine (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,2,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303766,"2026-12-08 08:15:00","Qatar (V)","Israel (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,2,0,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303767,"2026-12-08 08:30:00","Germany (V)","Argentina (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303768,"2026-12-08 08:45:00","Brazil (V)","Switzerland (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",3,2,4,4,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303769,"2026-12-08 08:45:00","Norway (V)","Sweden (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303770,"2026-12-08 09:00:00","Bosnia-Herzegovina (V)","Uruguay (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303771,"2026-12-08 09:00:00","Poland (V)","England (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303772,"2026-12-08 09:15:00","Philippines (V)","India (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,2,3,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303773,"2026-12-08 09:15:00","Algeria (V)","Nigeria (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,3,4,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303774,"2026-12-08 09:30:00","Slovenia (V)","USA (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303775,"2026-12-08 09:30:00","Switzerland (V)","Russia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303776,"2026-12-08 09:45:00","Korea Republic (V)","Japan (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303777,"2026-12-08 09:45:00","Mali (V)","Qatar (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303778,"2026-12-08 10:00:00","Mexico (V)","Netherlands (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303779,"2026-12-08 10:00:00","Iraq (V)","Thailand (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,0,5,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303780,"2026-12-08 10:15:00","Brazil (V)","Germany (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,2,1,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303781,"2026-12-08 10:15:00","China (V)","Australia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303782,"2026-12-08 10:30:00","Israel (V)","Romania (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303783,"2026-12-08 10:30:00","Pakistan (V)","India (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,2,3,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303784,"2026-12-08 10:45:00","Austria (V)","Uruguay (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303785,"2026-12-08 10:45:00","Argentina (V)","England (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303786,"2026-12-08 11:00:00","Bahrain (V)","North Korea (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303787,"2026-12-08 11:00:00","Denmark (V)","Colombia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,3,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303788,"2026-12-08 11:15:00","Georgia (V)","South Africa (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303789,"2026-12-08 11:15:00","Spain (V)","Portugal (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303790,"2026-12-08 11:30:00","Poland (V)","Algeria (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303791,"2026-12-08 11:30:00","Jordan (V)","Iraq (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,2,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303792,"2026-12-08 11:45:00","Qatar (V)","Korea Republic (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,1,5,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303793,"2026-12-08 11:45:00","England (V)","Brazil (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303794,"2026-12-08 12:00:00","Senegal (V)","Spain (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,2,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303795,"2026-12-08 12:00:00","USA (V)","Wales (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303796,"2026-12-08 12:15:00","France (V)","Portugal (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,3,1,4,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303797,"2026-12-08 12:15:00","Slovenia (V)","Croatia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,0,5,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303798,"2026-12-08 12:30:00","New Zealand (V)","South Africa (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303799,"2026-12-08 12:30:00","Slovakia (V)","Uruguay (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303800,"2026-12-08 12:45:00","Iraq (V)","North Korea (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,3,0,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303801,"2026-12-08 12:45:00","Ukraine (V)","Argentina (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303802,"2026-12-08 13:00:00","Poland (V)","Switzerland (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303803,"2026-12-08 13:00:00","Indonesia (V)","Bahrain (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,1,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303804,"2026-12-08 13:15:00","Austria (V)","Nigeria (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303805,"2026-12-08 13:15:00","Brazil (V)","Czech Republic (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303806,"2026-12-08 13:30:00","Belarus (V)","Georgia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303807,"2026-12-08 13:30:00","USA (V)","Denmark (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303808,"2026-12-08 13:45:00","Jordan (V)","Thailand (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303809,"2026-12-08 13:45:00","Netherlands (V)","Bosnia-Herzegovina (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303810,"2026-12-08 14:00:00","Australia (V)","Mali (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,2,3,4,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303811,"2026-12-08 14:00:00","Croatia (V)","Sweden (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303812,"2026-12-08 14:15:00","Saudi Arabia (V)","Japan (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303813,"2026-12-08 14:15:00","Philippines (V)","India (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,5,1,6,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303814,"2026-12-08 14:30:00","Algeria (V)","Wales (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303815,"2026-12-08 14:30:00","Egypt (V)","Qatar (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303816,"2026-12-08 14:45:00","Germany (V)","Belgium (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303817,"2026-12-08 14:45:00","Russia (V)","Mexico (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303818,"2026-12-08 15:00:00","Mali (V)","Finland (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303819,"2026-12-08 15:00:00","England (V)","Serbia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303820,"2026-12-08 15:15:00","Switzerland (V)","Norway (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303821,"2026-12-08 15:15:00","Armenia (V)","Burkina Faso (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303822,"2026-12-08 15:30:00","Senegal (V)","Portugal (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303823,"2026-12-08 15:30:00","Denmark (V)","Bosnia-Herzegovina (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303824,"2026-12-08 15:45:00","Colombia (V)","Paraguay (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303825,"2026-12-08 15:45:00","Hungary (V)","Romania (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",4,0,5,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303826,"2026-12-08 16:00:00","Bulgaria (V)","Egypt (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303827,"2026-12-08 16:00:00","Jordan (V)","Iraq (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,0,4,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303828,"2026-12-08 16:15:00","USA (V)","Argentina (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303829,"2026-12-08 16:15:00","Greece (V)","Wales (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,4,1,4,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303830,"2026-12-08 16:30:00","Poland (V)","Ukraine (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,0,4,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303831,"2026-12-08 16:30:00","Tunisia (V)","Finland (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303832,"2026-12-08 16:45:00","Slovakia (V)","Norway (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303833,"2026-12-08 17:00:00","Kuwait (V)","Singapore (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303834,"2026-12-08 17:00:00","Russia (V)","France (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,2,2,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303835,"2026-12-08 17:15:00","Japan (V)","Hungary (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,2,3,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303836,"2026-12-08 17:15:00","Austria (V)","England (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303837,"2026-12-08 17:30:00","Algeria (V)","Uruguay (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,1,4,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303838,"2026-12-08 17:30:00","Paraguay (V)","Slovenia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303839,"2026-12-08 17:45:00","Ukraine (V)","Senegal (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303840,"2026-12-08 18:00:00","Argentina (V)","Brazil (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303841,"2026-12-08 18:00:00","Poland (V)","Italy (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303842,"2026-12-08 18:15:00","Costa Rica (V)","Romania (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303843,"2026-12-08 18:15:00","China (V)","Australia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,4,2,5,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303844,"2026-12-08 18:30:00","Nigeria (V)","Wales (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303845,"2026-12-08 18:30:00","Denmark (V)","Russia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303846,"2026-12-08 18:45:00","Egypt (V)","Japan (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303847,"2026-12-08 18:45:00","Slovakia (V)","Greece (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303848,"2026-12-08 19:00:00","Belgium (V)","Netherlands (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303849,"2026-12-08 19:00:00","Paraguay (V)","Colombia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303850,"2026-12-08 19:15:00","Switzerland (V)","Uruguay (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303851,"2026-12-08 19:15:00","Iraq (V)","Thailand (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,2,3,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303852,"2026-12-08 19:30:00","Saudi Arabia (V)","Tunisia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,2,0,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303853,"2026-12-08 19:30:00","Croatia (V)","Austria (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303854,"2026-12-08 19:45:00","Romania (V)","Israel (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303855,"2026-12-08 19:45:00","Algeria (V)","Mexico (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303856,"2026-12-08 20:00:00","Slovenia (V)","Wales (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,2,4,3,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303857,"2026-12-08 20:00:00","Mali (V)","Korea Republic (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,0,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303858,"2026-12-08 20:15:00","Spain (V)","France (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303859,"2026-12-08 20:15:00","Indonesia (V)","Jordan (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,0,2,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303860,"2026-12-08 12:15:00","Binh Dinh (V)","Hong Linh Ha Tinh (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,1,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303861,"2026-12-08 12:15:00","Ho Chi Minh City FC (V)","Becamex Binh Duong (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,2,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303862,"2026-12-08 13:15:00","SHB Da Nang FC (V)","Ha Noi FC (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303863,"2026-12-08 13:15:00","Nam Dinh (V)","Hong Linh Ha Tinh (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303864,"2026-12-08 14:15:00","Ho Chi Minh City FC (V)","Hong Linh Ha Tinh (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303865,"2026-12-08 14:15:00","Binh Dinh (V)","Song Lam Nghe An (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,1,0,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303866,"2026-12-08 15:15:00","Binh Dinh (V)","Thanh Hoa FC (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,2,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303867,"2026-12-08 15:15:00","Ha Noi FC (V)","Hong Linh Ha Tinh (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",1,2,1,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303868,"2026-12-08 16:15:00","Song Lam Nghe An (V)","Ha Noi FC (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",2,1,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303869,"2026-12-08 16:15:00","Quang Nam (V)","SHB Da Nang FC (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303870,"2026-12-08 17:15:00","Quang Nam (V)","Ho Chi Minh City FC (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,0,0,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303871,"2026-12-08 17:15:00","Becamex Binh Duong (V)","Cong An Ha Noi FC (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,1,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303872,"2026-12-08 18:15:00","Song Lam Nghe An (V)","The Cong - Viettel (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",2,1,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303873,"2026-12-08 18:15:00","Hong Linh Ha Tinh (V)","Ho Chi Minh City FC (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",1,0,1,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303874,"2026-12-08 19:15:00","Nam Dinh (V)","Hong Linh Ha Tinh (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,1,0,2,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303875,"2026-12-08 19:15:00","Song Lam Nghe An (V)","Cong An Ha Noi FC (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,0,2,0,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303876,"2026-12-08 20:15:00","Quang Nam (V)","Hai Phong FC (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",1,0,3,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303877,"2026-12-08 20:15:00","SHB Da Nang FC (V)","Hong Linh Ha Tinh (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",1,1,2,1,"2026-12-08 13:52:26","2026-12-08 13:52:26",+08:00
+303878,"2026-12-07 21:30:00","Torino (V)","Chelsea (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,2,1,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303879,"2026-12-07 21:30:00","Arminia Bielefeld (V)","Leicester City (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303880,"2026-12-07 21:45:00","Bayern Munchen (V)","Liverpool (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,3,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303881,"2026-12-07 21:45:00","Bayer 04 Leverkusen (V)","Olympique de Marseille (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303882,"2026-12-07 22:00:00","Real Madrid (V)","Lazio (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303883,"2026-12-07 22:00:00","FC Koln (V)","Getafe CF (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,2,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303884,"2026-12-07 22:15:00","FSV Mainz 05 (V)","Atalanta (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303885,"2026-12-07 22:15:00","CA Osasuna (V)","Chelsea (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,2,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303886,"2026-12-07 22:30:00","Leicester City (V)","AS Monaco (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303887,"2026-12-07 22:30:00","Arminia Bielefeld (V)","Udinese (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303888,"2026-12-07 22:30:00","Arsenal (V)","Torino (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",3,0,3,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303889,"2026-12-07 22:30:00","AS Roma (V)","AC Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303890,"2026-12-07 22:30:00","Juventus (V)","Napoli (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,2,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303891,"2026-12-07 22:30:00","Lille OSC (V)","Bayer 04 Leverkusen (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,2,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303892,"2026-12-07 22:45:00","Bayern Munchen (V)","Olympique de Marseille (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,2,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303893,"2026-12-07 23:00:00","Real Sociedad (V)","Tottenham Hotspur (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,2,0,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303894,"2026-12-07 23:00:00","Paris Saint Germain (V)","Girondins de Bordeaux (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,2,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303895,"2026-12-07 23:00:00","Sevilla (V)","Manchester United (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303896,"2026-12-07 23:00:00","CA Osasuna (V)","FSV Mainz 05 (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303897,"2026-12-07 23:00:00","FC Koln (V)","Atalanta (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,2,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303898,"2026-12-07 23:00:00","Barcelona (V)","Chelsea (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303899,"2026-12-07 23:15:00","AS Monaco (V)","Arminia Bielefeld (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303900,"2026-12-07 23:15:00","Arsenal (V)","Inter Milan (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,2,1,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303901,"2026-12-07 23:30:00","Lille OSC (V)","Olympique Lyonnais (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,3,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303902,"2026-12-07 23:30:00","Leicester City (V)","Liverpool (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,2,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303903,"2026-12-07 23:30:00","Getafe CF (V)","Borussia Dortmund (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,1,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303904,"2026-12-07 23:30:00","Manchester City (V)","Torino (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303905,"2026-12-07 23:30:00","Atletico de Madrid (V)","Lazio (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303906,"2026-12-07 23:30:00","Everton (V)","Olympique de Marseille (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303907,"2026-12-07 23:45:00","Manchester United (V)","CA Osasuna (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,2,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303908,"2026-12-07 23:45:00","Chelsea (V)","Bayer 04 Leverkusen (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303909,"2026-12-07 21:30:00","Qatar (V)","Romania (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",2,0,3,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303910,"2026-12-07 21:30:00","Ukraine (V)","Belgium (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,1,1,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303911,"2026-12-07 21:45:00","Italy (V)","Sweden (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,0,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303912,"2026-12-07 21:45:00","Netherlands (V)","Morocco (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,2,1,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303913,"2026-12-07 22:00:00","Wales (V)","Hungary (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,1,3,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303914,"2026-12-07 22:00:00","Germany (V)","Portugal (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,0,2,3,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303915,"2026-12-07 22:15:00","France (V)","Scotland (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,0,2,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303916,"2026-12-07 22:15:00","Poland (V)","Norway (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,1,3,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303917,"2026-12-07 22:30:00","USA (V)","Croatia (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,2,2,3,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303918,"2026-12-07 22:30:00","Ghana (V)","Spain (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,0,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303919,"2026-12-07 22:45:00","Denmark (V)","Belgium (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,1,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303920,"2026-12-07 22:45:00","England (V)","Netherlands (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,0,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303921,"2026-12-07 23:00:00","Czech Republic (V)","Mexico (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",2,0,2,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303922,"2026-12-07 23:00:00","Finland (V)","Sweden (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,0,1,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303923,"2026-12-07 23:15:00","Hungary (V)","Romania (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,0,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303924,"2026-12-07 23:15:00","USA (V)","Wales (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,0,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303925,"2026-12-07 23:30:00","Argentina (V)","Ukraine (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,1,3,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303926,"2026-12-07 23:30:00","Belgium (V)","Poland (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,3,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303927,"2026-12-07 23:45:00","France (V)","Portugal (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,1,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303928,"2026-12-07 23:45:00","Finland (V)","Ghana (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,3,2,6,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303929,"2026-12-08 00:00:00","Denmark (V)","Netherlands (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,0,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303930,"2026-12-08 00:00:00","Qatar (V)","Scotland (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,0,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303931,"2026-12-08 00:15:00","Germany (V)","Spain (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,2,3,3,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303932,"2026-12-08 00:15:00","England (V)","Morocco (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",2,1,4,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303933,"2026-12-08 00:30:00","Sweden (V)","Croatia (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,0,2,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303934,"2026-12-08 00:30:00","Argentina (V)","Mexico (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,3,1,3,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303935,"2026-12-08 00:45:00","Romania (V)","Finland (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,0,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303936,"2026-12-08 00:45:00","Italy (V)","Belgium (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",3,1,4,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303937,"2026-12-07 21:15:00","Colombia (V)","Paraguay (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,3,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303938,"2026-12-07 21:15:00","Tunisia (V)","Israel (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,2,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303939,"2026-12-07 21:30:00","India (V)","Singapore (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,3,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303940,"2026-12-07 21:30:00","Greece (V)","Ukraine (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303941,"2026-12-07 21:45:00","Germany (V)","Serbia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,0,2,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303942,"2026-12-07 21:45:00","Sweden (V)","Brazil (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,1,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303943,"2026-12-07 22:00:00","Belgium (V)","Bosnia-Herzegovina (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,1,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303944,"2026-12-07 22:00:00","Finland (V)","Hungary (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,1,4,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303945,"2026-12-07 22:15:00","Belarus (V)","Burkina Faso (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,2,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303946,"2026-12-07 22:15:00","Algeria (V)","Mexico (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,2,1,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303947,"2026-12-07 22:30:00","Italy (V)","Austria (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,2,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303948,"2026-12-07 22:30:00","Brazil (V)","Switzerland (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,2,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303949,"2026-12-07 22:45:00","Slovenia (V)","Uruguay (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,2,2,4,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303950,"2026-12-07 22:45:00","Iraq (V)","Thailand (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,1,3,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303951,"2026-12-07 23:00:00","France (V)","Denmark (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,3,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303952,"2026-12-07 23:00:00","Argentina (V)","Portugal (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,1,2,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303953,"2026-12-07 23:15:00","USA (V)","Colombia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303954,"2026-12-07 23:15:00","Nigeria (V)","Slovakia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303955,"2026-12-07 23:30:00","England (V)","Spain (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",2,2,2,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303956,"2026-12-07 23:30:00","Armenia (V)","Georgia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303957,"2026-12-07 23:45:00","Croatia (V)","Germany (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,0,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303958,"2026-12-07 23:45:00","Italy (V)","Algeria (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,2,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303959,"2026-12-07 22:15:00","Nam Dinh (V)","Hoang Anh Gia Lai (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",1,0,1,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303960,"2026-12-07 22:15:00","SHB Da Nang FC (V)","Song Lam Nghe An (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,2,1,2,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303961,"2026-12-07 23:15:00","Quang Nam (V)","The Cong - Viettel (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,0,1,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303962,"2026-12-07 23:15:00","SHB Da Nang FC (V)","Cong An Ha Noi FC (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,1,0,1,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303963,"2026-12-08 00:15:00","Hong Linh Ha Tinh (V)","Hoang Anh Gia Lai (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",1,0,1,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303964,"2026-12-08 00:15:00","Song Lam Nghe An (V)","The Cong - Viettel (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,0,1,0,"2026-12-08 14:51:45","2026-12-08 14:51:45",+08:00
+303965,"2026-12-08 20:30:00","Napoli (V)","Paris Saint Germain (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,0,1,1,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303966,"2026-12-08 20:30:00","Olympique de Marseille (V)","Olympique Lyonnais (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,1,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303967,"2026-12-08 20:45:00","Arsenal (V)","Bayer 04 Leverkusen (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,1,2,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303968,"2026-12-08 20:45:00","Manchester City (V)","Real Sociedad (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,2,0,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303969,"2026-12-08 21:00:00","CA Osasuna (V)","Bayern Munchen (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,2,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303970,"2026-12-08 21:00:00","Getafe CF (V)","Borussia Dortmund (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,0,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303971,"2026-12-08 21:00:00","FSV Mainz 05 (V)","Lille OSC (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,2,2,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303972,"2026-12-08 21:00:00","AS Monaco (V)","Udinese (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,1,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303973,"2026-12-08 21:00:00","Real Madrid (V)","Lazio (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,1,0,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303974,"2026-12-08 21:00:00","Everton (V)","FC Koln (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,1,2,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303975,"2026-12-08 21:15:00","Juventus (V)","Chelsea (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,3,1,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303976,"2026-12-08 21:15:00","Paris Saint Germain (V)","Girondins de Bordeaux (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,0,5,0,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303977,"2026-12-08 21:30:00","Atalanta (V)","Manchester City (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",2,2,4,4,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303978,"2026-12-08 21:30:00","Torino (V)","Real Sociedad (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",1,1,1,2,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303979,"2026-12-08 21:45:00","Lille OSC (V)","Tottenham Hotspur (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,1,0,2,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303980,"2026-12-08 21:45:00","Napoli (V)","Real Madrid (V)","SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play",0,0,0,1,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303981,"2026-12-08 20:30:00","Denmark (V)","Wales (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,2,0,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303982,"2026-12-08 20:30:00","Morocco (V)","Mexico (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,0,1,0,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303983,"2026-12-08 20:45:00","Scotland (V)","Croatia (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,0,1,1,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303984,"2026-12-08 20:45:00","USA (V)","Norway (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,1,1,2,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303985,"2026-12-08 21:00:00","Sweden (V)","Finland (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,0,2,1,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303986,"2026-12-08 21:00:00","Netherlands (V)","Ghana (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,2,0,5,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303987,"2026-12-08 21:15:00","Qatar (V)","Romania (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,1,1,2,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303988,"2026-12-08 21:15:00","France (V)","Ukraine (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,1,0,2,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303989,"2026-12-08 21:30:00","Wales (V)","Belgium (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,0,1,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303990,"2026-12-08 21:30:00","Hungary (V)","Poland (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",2,0,2,3,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303991,"2026-12-08 21:45:00","Spain (V)","Argentina (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",1,0,2,2,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303992,"2026-12-08 21:45:00","Italy (V)","Czech Republic (V)","SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play",0,0,2,0,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303993,"2026-12-08 20:30:00","Bulgaria (V)","Costa Rica (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,1,0,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303994,"2026-12-08 20:30:00","Bosnia-Herzegovina (V)","Uruguay (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,3,2,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303995,"2026-12-08 20:45:00","Poland (V)","Algeria (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,2,1,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303996,"2026-12-08 20:45:00","Czech Republic (V)","Russia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,1,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303997,"2026-12-08 21:00:00","India (V)","Singapore (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,3,1,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303998,"2026-12-08 21:00:00","Korea Republic (V)","Qatar (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,1,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+303999,"2026-12-08 21:15:00","Slovakia (V)","Turkey (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,0,0,0,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+304000,"2026-12-08 21:15:00","France (V)","Croatia (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,1,2,2,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+304001,"2026-12-08 21:30:00","Argentina (V)","Ukraine (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",0,1,1,2,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+304002,"2026-12-08 21:30:00","Tunisia (V)","Israel (V)","SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play",1,0,2,1,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+304003,"2026-12-08 21:15:00","Ha Noi FC (V)","Hai Phong FC (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,1,0,1,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00
+304004,"2026-12-08 21:15:00","SHB Da Nang FC (V)","Becamex Binh Duong (V)","SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play",0,0,1,0,"2026-12-08 15:14:05","2026-12-08 15:14:05",+08:00

@@ -43,8 +43,8 @@
         if (data.start !== start || data.end !== end || !Array.isArray(data.matches)) throw new Error('Tanggal atau format hasil 2bcbet tidak sesuai.');
         resultsFetched = true;
         const stats = await save(data.matches);
-        lines.push(display('SABA dan E-Football',stats) + (data.missingHt ? `; ${data.missingHt} hasil tanpa HT dilewati (termasuk kemungkinan duplikat antar sesi)` : ''));
-      } catch (error) { failures.push('SABA dan E-Football: '+error.message); if (!resultsFetched) await window.SabarajaSyncHistory?.failure('2bcbet',end,'fetch',error); }
+        lines.push(display('SABA League 16',stats) + (data.missingHt ? `; ${data.missingHt} hasil tanpa HT dilewati (termasuk kemungkinan duplikat antar sesi)` : ''));
+      } catch (error) { failures.push('SABA League 16: '+error.message); if (!resultsFetched) await window.SabarajaSyncHistory?.failure('2bcbet',end,'fetch',error); }
       const vsoccer = [];
       for (const day of [start,end]) {
         summary.textContent = `Mengambil V-Soccer ${day}…`;

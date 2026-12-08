@@ -5,14 +5,7 @@ const RESULTS_2BCBET_REFERER = 'https://www.2bcbet.com/2bc/Purpose/Result.aspx';
 
 function results2bcbetLeagueMap(): array {
     return [
-        50626 => ['events' => '10026214', 'event_name' => 'SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play', 'efootball' => false],
         111605 => ['events' => '10031403', 'event_name' => 'SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play', 'efootball' => false],
-        50627 => ['events' => '10026211', 'event_name' => 'SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play', 'efootball' => false],
-        116012 => ['events' => '10031619', 'event_name' => 'SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play', 'efootball' => false],
-        118080 => ['events' => '10031501', 'event_name' => 'E-FOOTBALL F24 ELITE CLUB FRIENDLY - 16 Mins Play', 'efootball' => true],
-        118077 => ['events' => '10031502', 'event_name' => 'E-FOOTBALL F24 INTERNATIONAL FRIENDLY - 16 Mins Play', 'efootball' => true],
-        138202 => ['events' => '10034432', 'event_name' => 'E-FOOTBALL F26 ELITE CLUB FRIENDLY - 16 Mins Play', 'efootball' => true],
-        138646 => ['events' => '10034496', 'event_name' => 'E-FOOTBALL F26 INTERNATIONAL FRIENDLY - 16 Mins Play', 'efootball' => true],
     ];
 }
 

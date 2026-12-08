@@ -21,7 +21,7 @@ foreach ([$start->modify('-1 day'), $start, $today] as $sessionDay) {
     if (!isset($payload['data']) || !is_array($payload['data'])) { http_response_code(502); echo json_encode(['error'=>'Data API tidak valid untuk '.$day.'.']); exit; }
     foreach ($payload['data'] as $row) {
         $league = trim((string)($row['event_name'] ?? ''));
-        if (!preg_match('/^(SABA |E-FOOTBALL )/i', $league) || ($row['st_fs'] ?? '') !== 'Y' || ($row['st_postponed'] ?? '') !== 'N') continue;
+        if (!preg_match('/^SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play$/i', $league) || ($row['st_fs'] ?? '') !== 'Y' || ($row['st_postponed'] ?? '') !== 'N') continue;
         if (($row['st_hs'] ?? '') !== 'Y') { $missingHt++; continue; }
         if (!preg_match('/^(\d+):(\d+)_(\d+):(\d+)$/D', $row['fs_home'] ?? '', $score) || (int)$score[3] < (int)$score[1] || (int)$score[4] < (int)$score[2]) continue;
         try { $time = new DateTimeImmutable($row['match_date']); $time = $time->setTimezone($zone); } catch (Throwable $e) { continue; }

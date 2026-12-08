@@ -29,7 +29,7 @@
     <summary>Filter lanjutan</summary>
     <div class="results-controls">
     <label class="results-team-search">Fase <select id="pattern-results-phase"><option value="all">Semua fase</option><option value="scheduled">Jadwal</option><option value="halftime">HT</option><option value="live">Live</option><option value="finished">Selesai</option><option value="postponed">Ditunda</option></select></label>
-    <label class="results-team-search">Liga <select id="pattern-results-league-filter"><option value="all">Semua liga</option><option value="15">League 15</option><option value="16">League 16</option><option value="20">League 20</option><option value="vietnam15">Vietnam</option><option value="f24-club">F24 · Club</option><option value="f24-international">F24 · International</option><option value="f26-club">F26 · Club</option><option value="f26-international">F26 · International</option><option value="vsoccer">V-Soccer</option></select></label>
+    <label class="results-team-search">Liga <select id="pattern-results-league-filter"><option value="all">Semua liga</option><option value="16">League 16</option><option value="vsoccer">V-Soccer</option></select></label>
     <label class="results-team-search">Market hasil FT <select id="pattern-results-market-filter"><option value="all">Semua hasil</option><option value="zero">FT 0–0</option><option value="under15">FT Under 1.5</option><option value="over15">FT Over 1.5</option><option value="under25">FT Under 2.5</option><option value="over25">FT Over 2.5</option></select></label>
     </div>
     <p class="results-search-status">Filter market memakai skor FT pertandingan selesai.</p>
@@ -51,7 +51,7 @@
   <div class="results-context">
     <p class="results-timezone"><strong>Waktu pertandingan 2bcbet: UTC+8</strong> · 1 jam lebih cepat dari WIB. V-Soccer menggunakan WIB (UTC+7).</p>
     <details class="results-legend"><summary>Informasi liga, sinkronisasi, dan istilah</summary>
-      <p>League 15, League 20, dan E-Football memakai hari kalender. League 16 dan Vietnam memakai sesi 12.00–00.45 hari berikutnya; sebelum 12.00 UTC+8 yang tampil adalah sesi sebelumnya.</p>
+      <p>League 16 memakai sesi 12.00–00.45 hari berikutnya; sebelum 12.00 UTC+8 yang tampil adalah sesi sebelumnya.</p>
       <p id="pattern-results-save-help"><strong>Perbarui tanggal ini</strong> mengambil hasil dan langsung menyimpannya ke matches.csv. <strong>Perbarui kemarin + hari ini</strong> melakukan hal yang sama untuk semua liga dan V-Soccer. <strong>Simpan ulang</strong> hanya perlu jika penyimpanan otomatis gagal. Data yang sama dilewati.</p>
       <p><strong>HT</strong>: skor babak pertama. <strong>FT</strong>: skor akhir. <strong>U1.5</strong>: Under 1.5 (0–1 gol). <strong>O0.5</strong>: Over 0.5 (minimal 1 gol). <strong>H2H</strong>: riwayat pertemuan. <strong>API saja</strong>: tanpa pembaruan live.</p>
     </details>
@@ -77,16 +77,9 @@
   </details>
   <p id="pattern-results-live-note" hidden>Menghubungkan menit live…</p>
   <nav class="results-league-nav" aria-label="Navigasi liga">
-    <button type="button" data-results-league="15">League 15</button><button type="button" data-results-league="16">League 16</button><button type="button" data-results-league="20">League 20</button><button type="button" data-results-league="vietnam15">Vietnam</button><button type="button" data-results-league="extra">E-Football</button><button type="button" data-results-league="vsoccer">V-Soccer</button>
+    <button type="button" data-results-league="16">League 16</button><button type="button" data-results-league="vsoccer">V-Soccer</button>
   </nav>
   <div id="pattern-results-body" class="pattern-results-grid"></div>
-  <details class="results-api-only-section" aria-labelledby="pattern-results-extra-title" open>
-    <summary class="results-api-only-heading">
-      <span id="pattern-results-extra-title">E-Football · API saja (4 liga)</span>
-      <span>Data dari API; tidak tersedia pembaruan live</span>
-    </summary>
-    <div id="pattern-results-extra-body" class="pattern-results-grid results-extra-grid"></div>
-  </details>
   <details id="pattern-vsoccer-section" class="results-api-only-section" open>
     <summary class="results-api-only-heading"><span id="pattern-vsoccer-title">V-Soccer · Hasil pertandingan</span><span>WIB (UTC+7) · data Results</span></summary>
     <div class="vsoccer-controls"><label>Liga <select id="pattern-vsoccer-league"><option value="">Semua liga</option></select></label><button id="pattern-vsoccer-refresh" type="button">Perbarui V-Soccer</button><span id="pattern-vsoccer-status" role="status">Memuat…</span></div>

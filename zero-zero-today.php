@@ -17,7 +17,9 @@ if (!preg_match('/^\d{4}-\d{2}-\d{2}$/D', $selectedDate) || !checkdate((int)subs
 
 $selectedLeague = trim((string)($_GET['league'] ?? ''));
 $searchTerm = trim((string)($_GET['search'] ?? ''));
-$mode = ($_GET['mode'] ?? 'ft') === 'ht' ? 'ht' : 'ft';
+$modeLabels = ['ft' => 'FT 0-0', 'ht' => 'HT 0-0', 'under15' => 'Under 1.5 FT'];
+$requestedMode = $_GET['mode'] ?? 'ft';
+$mode = is_string($requestedMode) && isset($modeLabels[$requestedMode]) ? $requestedMode : 'ft';
 $minZero = isset($_GET['min_zero']) && ctype_digit((string)$_GET['min_zero']) ? (int)$_GET['min_zero'] : 1;
 if (!in_array($minZero, [0, 1, 2, 3, 4, 5], true)) {
     $minZero = 1;
@@ -44,6 +46,11 @@ function zeroZeroOpenCsv(string $csvPath) {
         usleep(200000);
     }
     return false;
+}
+
+function zeroZeroMatchesFt(string $home, string $away, string $mode): bool {
+    return ctype_digit($home) && ctype_digit($away)
+        && (int)$home + (int)$away <= ($mode === 'under15' ? 1 : 0);
 }
 
 function zeroZeroDailyRecords(string $csvPath, string $mode, callable $teamKey): array {
@@ -88,7 +95,7 @@ function zeroZeroDailyRecords(string $csvPath, string $mode, callable $teamKey):
             if ($iFhHome === null || $iFhAway === null) break;
             if ($row[$iFhHome] !== '0' || $row[$iFhAway] !== '0') continue;
         } else {
-            if ($row[$iFtHome] !== '0' || $row[$iFtAway] !== '0') continue;
+            if (!zeroZeroMatchesFt($row[$iFtHome], $row[$iFtAway], $mode)) continue;
         }
         $matchTime = $row[$iTime];
         $day = substr($matchTime, 0, 10);
@@ -192,7 +199,7 @@ if (!$fh) {
 
                 $isZero = $mode === 'ht'
                     ? ((int)$fhH === 0 && (int)$fhA === 0)
-                    : ((int)$ftH === 0 && (int)$ftA === 0);
+                    : zeroZeroMatchesFt($ftH, $ftA, $mode);
 
                 $totalMatches++;
                 if ($isZero) $totalZeroMatches++;
@@ -246,6 +253,7 @@ foreach ($teamStats as $k => &$st) {
         $st['record_max'] = $st['zero'];
         $st['record_date'] = $selectedDate;
     }
+    $st['record_rate'] = $st['record_max'] > 0 ? 100 * $st['zero'] / $st['record_max'] : null;
     if ($st['zero'] > 0) $teamsWithZero++;
     usort($st['zero_matches'], static fn($a, $b) => strcmp($b['time'], $a['time']));
 }
@@ -264,7 +272,7 @@ if (!empty($allRows) && $allRows[0]['zero'] > 0) {
 }
 
 usort($allRows, static function ($a, $b) {
-    return ($b['rate'] <=> $a['rate'])
+    return (($b['record_rate'] ?? -1) <=> ($a['record_rate'] ?? -1))
         ?: ($b['zero'] <=> $a['zero'])
         ?: ($b['played'] <=> $a['played'])
         ?: strcasecmp($a['team'], $b['team']);
@@ -279,7 +287,7 @@ $filteredRows = array_values(array_filter($allRows, static function ($row) use (
     return true;
 }));
 
-$modeLabel = $mode === 'ht' ? 'HT 0–0' : 'FT 0–0';
+$modeLabel = $modeLabels[$mode];
 $zeroRateAll = $totalMatches > 0 ? number_format(100 * $totalZeroMatches / $totalMatches, 1) . '%' : '—';
 ?>
 <style>
@@ -359,14 +367,15 @@ $zeroRateAll = $totalMatches > 0 ? number_format(100 * $totalZeroMatches / $tota
       <input id="zz-search" name="search" type="search" value="<?= $escape($searchTerm) ?>" placeholder="Contoh: Real Madrid" autocomplete="off">
     </div>
     <div class="zz-field">
-      <label for="zz-mode">Jenis 0–0</label>
+      <label for="zz-mode">Jenis hasil</label>
       <select id="zz-mode" name="mode">
         <option value="ft" <?= $mode === 'ft' ? 'selected' : '' ?>>FT 0–0</option>
         <option value="ht" <?= $mode === 'ht' ? 'selected' : '' ?>>HT 0–0</option>
+        <option value="under15" <?= $mode === 'under15' ? 'selected' : '' ?>>Under 1.5 FT</option>
       </select>
     </div>
     <div class="zz-field">
-      <label for="zz-min">Minimal 0–0</label>
+      <label for="zz-min">Minimal jumlah hasil</label>
       <select id="zz-min" name="min_zero">
         <option value="0" <?= $minZero === 0 ? 'selected' : '' ?>>Semua (≥ 0×)</option>
         <option value="1" <?= $minZero === 1 ? 'selected' : '' ?>>≥ 1×</option>
@@ -431,7 +440,7 @@ $zeroRateAll = $totalMatches > 0 ? number_format(100 * $totalZeroMatches / $tota
               <th>Jumlah <?= $escape($modeLabel) ?></th>
               <th>Rekor 1 Hari</th>
               <th>Total Main</th>
-              <th>Persentase</th>
+              <th aria-sort="descending">Persentase dari Rekor <span aria-hidden="true">↓</span></th>
               <th>Rincian Laga <?= $escape($modeLabel) ?></th>
             </tr>
           </thead>
@@ -458,7 +467,14 @@ $zeroRateAll = $totalMatches > 0 ? number_format(100 * $totalZeroMatches / $tota
                   <?php endif; ?>
                 </td>
                 <td class="zz-num"><?= $row['played'] ?> laga</td>
-                <td class="zz-num"><?= number_format($row['rate'], 1) ?>%</td>
+                <td class="zz-num">
+                  <?php if ($row['record_max'] > 0): ?>
+                    <?= rtrim(rtrim(number_format($row['record_rate'], 1, ',', '.'), '0'), ',') ?>%
+                    <div class="zz-record-date"><?= (int)$row['zero'] ?>/<?= (int)$row['record_max'] ?></div>
+                  <?php else: ?>
+                    -
+                  <?php endif; ?>
+                </td>
                 <td>
                   <?php if (!$row['zero_matches']): ?>
                     <span style="color:#94a3b8">—</span>

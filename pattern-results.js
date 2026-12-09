@@ -15,8 +15,8 @@
   const note = document.getElementById('pattern-results-note');
   const body = document.getElementById('pattern-results-body');
   const extraBody = document.getElementById('pattern-results-extra-body');
-  const resultLeagues = ['16'];
-  const isSessionLeague = league => ['16'].includes(String(league));
+  const resultLeagues = ['15','16','20','vietnam15','f24-club','f24-international','f26-club','f26-international'];
+  const isSessionLeague = league => ['16','vietnam15'].includes(String(league));
   let busy = false, stopped = false, rendered = '';
   let saving = false, saveMatches = [], vsoccerSaveMatches = [], vsoccerSaveDate = null, pendingAutoSave = false;
   let savedFingerprint = '';
@@ -137,7 +137,8 @@
       } else {
         if (update) reportTelegramHealth('api',!times.length || Date.now()-Math.min(...times)>180000?'stale':'ok');
         showApiHealth(update ? 'ok' : 'unknown', (update ? 'Pembaruan berhasil. ' : 'Menampilkan data tersimpan; koneksi API belum diperiksa. ') + (apiTimestamp ? 'Berkas tersimpan terlama: ' + apiTimestamp + '.' : 'Belum ada data tersimpan untuk tanggal ini.') + (incomplete ? ' Sebagian berkas sesi belum tersedia; data bisa belum lengkap.' : ''));
-        setApiState(`L16: ${liveSnapshot?.periodLabel || 'sesi 12:00–00:45 hari berikutnya'} · Pembaruan hasil manual · ${saveMatches.length} hasil selesai siap disimpan` +
+        setApiState(`L15/L20: ${requestedDate}, 00:00–23:59 UTC+8 · L16: ${liveSnapshot?.periodLabel || 'sesi 12:00–00:45 hari berikutnya'} · Pembaruan hasil manual · ${saveMatches.length} hasil selesai siap disimpan` +
+        ' · Vietnam V League 1: sesi 12:00–00:45 hari berikutnya UTC+8 · E-Football F24/F26: tanggal kalender UTC+8 · Vietnam dan E-Football: API saja' +
         (times.length ? ' · Pembaruan terlama ' + new Date(Math.min(...times)).toLocaleString('id-ID') : ''), update ? 'ok' : 'cached');
       }
       rendered = ''; renderResults();
@@ -171,7 +172,7 @@
         }
         return true;
       };
-      const placeholders = ['16'].filter(league => !resultSnapshots.some(data => String(data.league) === league))
+      const placeholders = ['15','16','20'].filter(league => !resultSnapshots.some(data => String(data.league) === league))
         .filter(() => busy || !resultSnapshots.length).map(league => ({league,date:date.value,timezone:'UTC+8',matches:[],loading:busy}));
       const snapshots = [...resultSnapshots, ...placeholders].sort((x, y) => resultLeagues.indexOf(String(x.league)) - resultLeagues.indexOf(String(y.league)))
         .map(data => ({...data, displayMatches:window.SabarajaLiveResults.merge(data,liveState)}));
@@ -189,11 +190,14 @@
         const viewportPosition = [window.scrollX, window.scrollY];
         const mainCards = document.createDocumentFragment();
         const extraCards = document.createDocumentFragment();
+        const extraSection = document.querySelector('.results-api-only-section');
+        if (extraSection) extraSection.hidden = selectedLeague !== 'all' && !selectedLeague.startsWith('f24-') && !selectedLeague.startsWith('f26-');
         const restoredScrolls = [];
         for (const [index, data] of snapshots.entries()) {
           if (selectedLeague !== 'all' && selectedLeague !== data.league) continue;
           const card = document.createElement('section'); card.className = 'results-card' + (data.apiOnly ? ' api-only-card' : '');
           card.id = 'results-league-' + data.league;
+          card.classList.toggle('results-vietnam-card', data.league === 'vietnam15');
           const heading = document.createElement('h3'); heading.className = 'results-card-heading';
           const headingText = document.createElement('span'); headingText.textContent = (data.displayName || ('League ' + data.league)) + ' · ' + data.timezone;
           heading.append(headingText);
@@ -355,6 +359,9 @@
   document.querySelector('.results-league-nav').addEventListener('click', event => {
     const button = event.target.closest('button[data-results-league]'); if (!button) return;
     const league = button.dataset.resultsLeague;
+    if (league === 'extra') {
+      const section = document.querySelector('.results-api-only-section'); section.open = true; section.scrollIntoView({behavior:'smooth',block:'start'}); return;
+    }
     if (league === 'vsoccer') {
       const section = document.getElementById('pattern-vsoccer-section'); section.open = true; section.scrollIntoView({behavior:'smooth',block:'start'}); return;
     }

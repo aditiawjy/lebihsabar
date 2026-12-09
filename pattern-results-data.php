@@ -7,9 +7,18 @@ require_once __DIR__ . '/results-2bcbet-lib.php';
 $directory = results2bcbetDir();
 $date = $_GET['date'] ?? date('Y-m-d');
 $league = $_GET['league'] ?? '16';
-$leagues = ['16'=>'10031403'];
-$extraNames = [];
-$extraLabels = [];
+$leagues = ['vietnam15'=>'10031619', '15'=>'10026214', '16'=>'10031403', '20'=>'10026211',
+    'f24-club'=>'10031501', 'f24-international'=>'10031502',
+    'f26-club'=>'10034432', 'f26-international'=>'10034496'];
+$extraNames = [
+    'vietnam15'=>'SABA VIETNAM V LEAGUE 1 Virtual PES 24 - 15 Mins Play',
+    'f24-club'=>'E-FOOTBALL F24 ELITE CLUB FRIENDLY - 16 Mins Play',
+    'f24-international'=>'E-FOOTBALL F24 INTERNATIONAL FRIENDLY - 16 Mins Play',
+    'f26-club'=>'E-FOOTBALL F26 ELITE CLUB FRIENDLY - 16 Mins Play',
+    'f26-international'=>'E-FOOTBALL F26 INTERNATIONAL FRIENDLY - 16 Mins Play',
+];
+$extraLabels = ['vietnam15'=>'Vietnam V League 1 · 15 menit', 'f24-club'=>'E-Football F24 · Elite Club', 'f24-international'=>'E-Football F24 · International',
+    'f26-club'=>'E-Football F26 · Elite Club', 'f26-international'=>'E-Football F26 · International'];
 if (!isset($leagues[$league])) {
     http_response_code(400); echo json_encode(['error'=>'League tidak valid.']); exit;
 }

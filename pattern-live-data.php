@@ -30,7 +30,9 @@ function patternLivePayload(array $data, ?int $now = null): array {
     }
     $matches = [];
     $leagues = [
+        'SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play' => '15',
         'SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play' => '16',
+        'SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play' => '20',
     ];
     $normalize = function ($text) { return strtolower(trim(preg_replace('/\s+/', ' ', (string) $text))); };
     $leagueIds = [];

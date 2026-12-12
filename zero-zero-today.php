@@ -19,6 +19,7 @@ $selectedLeague = trim((string)($_GET['league'] ?? ''));
 $searchTerm = trim((string)($_GET['search'] ?? ''));
 $modeLabels = ['ft' => 'FT 0–0', 'ht' => 'HT 0–0', 'u15' => 'Under 1.5 FT', 'u05-2h' => 'Under 0.5 Babak Kedua'];
 $requestedMode = $_GET['mode'] ?? 'ft';
+if ($requestedMode === 'under15') $requestedMode = 'u15';
 $mode = is_string($requestedMode) && isset($modeLabels[$requestedMode]) ? $requestedMode : 'ft';
 $minZero = isset($_GET['min_zero']) && ctype_digit((string)$_GET['min_zero']) ? (int)$_GET['min_zero'] : 1;
 if (!in_array($minZero, [0, 1, 2, 3, 4, 5], true)) {

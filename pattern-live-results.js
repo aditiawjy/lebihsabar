@@ -7,8 +7,8 @@
     const elapsedAge = payload?.fetchedAt ? Math.max(0, (now-payload.fetchedAt)/1000) : 0;
     const age = payload?.age == null ? Infinity : payload.age + elapsedAge;
     const fresh = !!(payload?.online && payload.fresh && age <= 30);
-    const inPeriod = snapshot.league === '16' && snapshot.periodStart && snapshot.periodEnd
-      ? now >= Date.parse(snapshot.periodStart) && now < Date.parse(snapshot.periodEnd) + 16*60000
+    const inPeriod = snapshot.periodStart && snapshot.periodEnd
+      ? now >= Date.parse(snapshot.periodStart) && now < Date.parse(snapshot.periodEnd) + (snapshot.league === '16' ? 16*60000 : 0)
       : snapshot.date === calendarDay(now);
     if (!snapshot.apiOnly && inPeriod && age <= 300) {
       const used = new Set();

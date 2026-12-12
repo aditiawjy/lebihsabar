@@ -78,7 +78,13 @@
   async function load(update = false) {
     if (busy || !date.value || stopped || (update && document.hidden)) return;
     const requestedDate = date.value;
-    busy = true; refresh.disabled = true; date.disabled = true;
+    const bulk = document.getElementById('pattern-all-refresh');
+    if (bulk.disabled || (update && saving)) return;
+    busy = true; bulk.disabled = refresh.disabled = date.disabled = true;
+    const notice = document.getElementById('pattern-league-notice');
+    notice.hidden = true;
+    if (update && saveSummary) saveSummary.hidden = true;
+    saveMatches = [];
     updateSaveButton();
     if (update) showApiHealth('loading', 'Menghubungi API. Data tersimpan tetap ditampilkan selama pembaruan.');
     setApiState(update ? 'Mengambil hasil terbaru dari API…' : 'Memuat hasil tersimpan…');
@@ -88,14 +94,34 @@
       // All leagues share the same UTC+8 snapshot: refresh it only once.
       const fetchLeague = async (league, post) => {
         const url = 'pattern-results-data.php?date=' + encodeURIComponent(requestedDate) + '&league=' + league;
-        let response = await fetch(url, {method: post ? 'POST' : 'GET', cache:'no-store', signal:AbortSignal.timeout(90000)});
-        let data = await response.json();
-        if (!response.ok && post) {
-          updateError = data.error || 'Pembaruan API gagal.';
-          response = await fetch(url, {cache:'no-store', signal:AbortSignal.timeout(90000)});
-          data = await response.json();
+        const read = async method => {
+          const response = await fetch(url, {method, cache:'no-store', signal:AbortSignal.timeout(90000)});
+          const payload = await response.json().catch(() => null);
+          if (!response.ok || payload?.date !== requestedDate || String(payload.league) !== league || !Array.isArray(payload.matches))
+            throw new Error(payload?.error || `Respons liga ${league} tidak valid (HTTP ${response.status}).`);
+          return payload;
+        };
+        let data;
+        try { data = await read(post ? 'POST' : 'GET'); }
+        catch (error) {
+          if (!post) throw error;
+          updateError = error.name === 'TimeoutError' ? 'Waktu pembaruan habis.' : error.message;
+          data = await read('GET');
         }
-        if (!response.ok) throw new Error(data.error || 'Gagal memuat hasil API League ' + league + '.');
+        if (league === '16' && !data.matches.length && data.snapshotFilesAvailable < data.snapshotFilesExpected && data.sessionDate) {
+          const lastSession = new Date(data.sessionDate + 'T00:00:00Z');
+          lastSession.setUTCDate(lastSession.getUTCDate() - 1);
+          const fallbackUrl = 'pattern-results-data.php?league=16&date=' + lastSession.toISOString().slice(0,10);
+          try {
+            const cached = await fetch(fallbackUrl, {cache:'no-store', signal:AbortSignal.timeout(5000)});
+            if (cached.ok) {
+              const fallback = await cached.json();
+              if (fallback.matches.length) data.previousSession = fallback;
+            }
+          } catch (_) {
+            // Leave the selected session visible when the earlier cache cannot be loaded.
+          }
+        }
         // Restore each league immediately; do not hide every match until all requests finish.
         if (date.value === requestedDate) {
           if (snapshotDate !== requestedDate) resultSnapshots = [];
@@ -107,9 +133,23 @@
         }
         return data;
       };
-      snapshots.push(await fetchLeague(resultLeagues[0], update));
-      snapshots.push(...await Promise.all(resultLeagues.slice(1).map(league => fetchLeague(league, false))));
-      saveMatches = snapshots.flatMap(data => data.saveMatches || []);
+      const failed = [];
+      const collect = async (league, post = false) => {
+        try { snapshots.push(await fetchLeague(league, post)); }
+        catch (error) { failed.push(league); }
+      };
+      await collect(resultLeagues[0], update);
+      await Promise.all(resultLeagues.slice(1).map(league => collect(league)));
+      if (date.value !== requestedDate) return;
+      snapshots.sort((a,b) => resultLeagues.indexOf(a.league) - resultLeagues.indexOf(b.league));
+      const warnings = [];
+      if (failed.length) warnings.push(`Gagal memuat liga ${failed.join(', ')}. Kartu lama jika tersedia tidak ikut disimpan.`);
+      if (updateError) warnings.push('Menampilkan data tersimpan saja. CSV tidak diperbarui dari 2bcbet.');
+      if (!snapshots.some(item => item.snapshotFilesAvailable)) warnings.push('Arsip belum tersedia. Tekan Perbarui tanggal ini.');
+      notice.textContent = warnings.join(' ');
+      notice.hidden = !warnings.length;
+      if (!snapshots.length) throw new Error(updateError || 'Semua liga gagal dimuat.');
+      saveMatches = updateError ? [] : snapshots.flatMap(data => data.saveMatches || []);
       const liveSnapshot = snapshots.find(data => data.league === '16');
       if (liveSnapshot) {
         // The initial page render reads the saved API snapshot. Give the live
@@ -123,7 +163,7 @@
         };
         window.SabarajaPatternLive?.refreshView();
       }
-      resultSnapshots = snapshots;
+      if (!liveSnapshot && window.SabarajaPatternResults?.date !== requestedDate) window.SabarajaPatternResults = null;
       snapshotDate = requestedDate;
       const times = snapshots.map(data => data.updatedAt && new Date(data.updatedAt).getTime()).filter(Boolean);
       apiTimestamp = times.length ? new Date(Math.min(...times)).toLocaleString('id-ID', {timeZone:'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}) + ' UTC+8 (' + new Date(Math.min(...times)).toLocaleTimeString('id-ID', {timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit'}) + ' WIB)' : '';
@@ -136,9 +176,9 @@
         setApiState(apiHealthMessage, 'error');
       } else {
         if (update) reportTelegramHealth('api',!times.length || Date.now()-Math.min(...times)>180000?'stale':'ok');
-        showApiHealth(update ? 'ok' : 'unknown', (update ? 'Pembaruan berhasil. ' : 'Menampilkan data tersimpan; koneksi API belum diperiksa. ') + (apiTimestamp ? 'Berkas tersimpan terlama: ' + apiTimestamp + '.' : 'Belum ada data tersimpan untuk tanggal ini.') + (incomplete ? ' Sebagian berkas sesi belum tersedia; data bisa belum lengkap.' : ''));
-        setApiState(`L15/L20: ${requestedDate}, 00:00–23:59 UTC+8 · L16: ${liveSnapshot?.periodLabel || 'sesi 12:00–00:45 hari berikutnya'} · Pembaruan hasil manual · ${saveMatches.length} hasil selesai siap disimpan` +
-        ' · Vietnam V League 1: sesi 12:00–00:45 hari berikutnya UTC+8 · E-Football F24/F26: tanggal kalender UTC+8 · Vietnam dan E-Football: API saja' +
+        showApiHealth(failed.length ? 'error' : update && times.length ? 'ok' : 'unknown', (failed.length ? notice.textContent + ' ' : update && times.length ? 'Pembaruan berhasil. ' : 'Menampilkan data tersimpan. ') + (apiTimestamp ? 'Berkas tersimpan terlama: ' + apiTimestamp + '.' : 'Belum ada data tersimpan untuk tanggal ini.') + (incomplete ? ' Sebagian berkas sesi belum tersedia; data bisa belum lengkap.' : ''));
+        setApiState(`L15/L20: ${requestedDate}, 00:00–23:59 WIB · L16: ${liveSnapshot?.periodLabel || 'sesi 12:00–00:45 hari berikutnya'} · Pembaruan hasil manual · ${saveMatches.length} hasil selesai siap disimpan` +
+        ' · Vietnam V League 1: sesi 12:00–00:45 hari berikutnya UTC+8 · E-Football F24/F26: tanggal kalender WIB · Vietnam dan E-Football: API saja' +
         (times.length ? ' · Pembaruan terlama ' + new Date(Math.min(...times)).toLocaleString('id-ID') : ''), update ? 'ok' : 'cached');
       }
       rendered = ''; renderResults();
@@ -153,7 +193,7 @@
     }
     finally {
       document.dispatchEvent(new CustomEvent('pattern-results-cycle', {detail:{date:requestedDate,update:false}}));
-      busy = false; refresh.disabled = false; date.disabled = false; renderResults();
+      busy = false; bulk.disabled = refresh.disabled = saving; date.disabled = false; renderResults();
       updateSaveButton();
     }
   }
@@ -173,10 +213,15 @@
         return true;
       };
       const placeholders = ['15','16','20'].filter(league => !resultSnapshots.some(data => String(data.league) === league))
-        .filter(() => busy || !resultSnapshots.length).map(league => ({league,date:date.value,timezone:'UTC+8',matches:[],loading:busy}));
+        .filter(() => busy || !resultSnapshots.length).map(league => ({league,date:date.value,timezone:isSessionLeague(league) ? 'UTC+8' : 'WIB',matches:[],loading:busy}));
       const snapshots = [...resultSnapshots, ...placeholders].sort((x, y) => resultLeagues.indexOf(String(x.league)) - resultLeagues.indexOf(String(y.league)))
-        .map(data => ({...data, displayMatches:window.SabarajaLiveResults.merge(data,liveState)}));
-      const signature = JSON.stringify([query, selectedPhase,selectedLeague,selectedMarket, [...collapsedLeagues], snapshots.map(data => [data.league, data.loading, data.date, data.displayMatches])]);
+        .map(data => {
+          const currentMatches = window.SabarajaLiveResults.merge(data,liveState);
+          if (currentMatches.length || !data.previousSession) return {...data, displayMatches:currentMatches};
+          const previous = data.previousSession;
+          return {...previous, fallbackFor:data.periodLabel, displayMatches:window.SabarajaLiveResults.merge(previous,null)};
+        });
+      const signature = JSON.stringify([query, selectedPhase,selectedLeague,selectedMarket, [...collapsedLeagues], snapshots.map(data => [data.league, data.loading, data.date, data.fallbackFor, data.displayMatches])]);
       if (signature !== rendered) {
         const visibleCount = snapshots.filter(data=>selectedLeague==='all'||selectedLeague===data.league).reduce((sum,data) => sum + data.displayMatches.filter(match=>matchesSearch(match,data)).length,0);
         searchStatus.hidden = !query && selectedPhase === 'all' && selectedLeague === 'all' && selectedMarket === 'all';
@@ -243,6 +288,11 @@
           summaryItem('FT 0–0', zeroZeroTotal, zeroZeroRate, `${zeroZeroTotal} dari ${finishedMatches.length} pertandingan selesai dengan skor FT valid pada rentang kartu ini.`);
           const period = document.createElement('p'); period.className = 'results-session-range';
           period.textContent = data.periodLabel ? 'Rentang: ' + data.periodLabel : 'Rentang belum tersedia';
+          if (data.fallbackFor) {
+            const source = document.createElement('span'); source.className = 'results-source-note';
+            source.textContent = data.fallbackFor + ' belum tersedia. Menampilkan sesi sebelumnya.';
+            period.append(source);
+          }
           if (data.apiOnly) {
             const source = document.createElement('span'); source.className = 'results-source-note';
             source.textContent = 'Data dari API; tidak tersedia pembaruan live.';
@@ -390,14 +440,15 @@
       if (fromRefresh) setSaveState('CSV · 0 insert / 0 update', 'Tidak ada perubahan baru; data sudah sinkron dengan matches.csv.');
       return;
     }
-    saving = true; updateSaveButton(); setSaveState('Menyimpan CSV…', 'Menyimpan hasil selesai…', 'loading');
+    saving = true; refresh.disabled = document.getElementById('pattern-all-refresh').disabled = true;
+    updateSaveButton(); setSaveState('Menyimpan CSV…', 'Menyimpan hasil selesai…', 'loading');
     if (showSummary && saveSummary) { saveSummary.hidden = false; saveSummary.classList.remove('is-error', 'has-updates'); saveSummary.textContent = 'Menyimpan hasil ke matches.csv…'; }
     try {
       const response = await fetch('save_matches_csv.php', {
         method:'POST', headers:{'Content-Type':'application/json'},
         body:JSON.stringify({matches}), signal:AbortSignal.timeout(45000)
       });
-      const data = await response.json();
+      const data = await response.json().catch(() => { throw new Error('Respons penyimpanan CSV tidak valid. Periksa riwayat sebelum mencoba lagi.'); });
       if (!response.ok || !data.success) throw new Error(data.error || data.message || 'Gagal menyimpan CSV.');
       window.SabarajaSyncHistory?.refresh();
       savedFingerprint = fingerprint;
@@ -420,7 +471,7 @@
       if (showSummary && saveSummary && date.value === selectedDate) { saveSummary.hidden = false; saveSummary.classList.add('is-error'); saveSummary.textContent = 'Gagal menyimpan ke matches.csv: ' + error.message; }
       if (date.value === selectedDate) setSaveState('CSV gagal disimpan', 'Gagal menyimpan: ' + error.message, 'error');
     } finally {
-      saving = false; updateSaveButton();
+      saving = false; refresh.disabled = document.getElementById('pattern-all-refresh').disabled = busy; updateSaveButton();
       if (pendingAutoSave) { pendingAutoSave = false; queueMicrotask(() => saveResults(true)); }
     }
   }

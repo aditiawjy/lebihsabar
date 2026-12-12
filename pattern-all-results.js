@@ -33,6 +33,9 @@
   const display = (name, stats) => `${name}: ${stats.inserted} baru, ${stats.updated} diperbarui${stats.updated ? ' (skor CSV beda, diganti skor API)' : ''}, ${stats.skipped_duplicate} sudah ada${stats.skipped_invalid ? `, ${stats.skipped_invalid} tidak valid` : ''}${stats.historyFailed ? ' (riwayat gagal dicatat)' : ''}`;
   button.addEventListener('click', async () => {
     if (button.disabled || document.getElementById('pattern-results-refresh').disabled || document.getElementById('pattern-vsoccer-refresh').disabled) return;
+    const controls = ['pattern-results-refresh','pattern-results-date','pattern-results-save','pattern-vsoccer-refresh'].map(id => document.getElementById(id)).filter(Boolean);
+    const previousStates = controls.map(control => control.disabled);
+    controls.forEach(control => control.disabled = true);
     button.disabled = true; summary.hidden = false; summary.classList.remove('is-error');
     const end = today(), start = previous(end), lines = [], failures = [];
     summary.textContent = `Memperbarui semua data ${start}–${end}…`;
@@ -59,6 +62,10 @@
       summary.classList.toggle('is-error', failures.length > 0);
       summary.textContent = `${failures.length ? 'Pembaruan belum lengkap' : 'Pembaruan selesai'} (${start}–${end}) · ${lines.join(' · ')}${failures.length ? ' · Gagal: '+failures.join('; ') : ''}. Tanggal 2bcbet UTC+8; V-Soccer WIB.`;
       window.SabarajaSyncHistory?.refresh();
-    } finally { button.disabled = false; document.dispatchEvent(new CustomEvent('pattern-results-cache-refresh')); }
+    } finally {
+      controls.forEach((control,i) => control.disabled = previousStates[i]);
+      button.disabled = false;
+      document.dispatchEvent(new CustomEvent('pattern-results-cache-refresh'));
+    }
   });
 })();

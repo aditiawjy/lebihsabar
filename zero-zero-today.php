@@ -7,7 +7,7 @@ $escape = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
 $cleanTeam = static fn($v) => trim((string)preg_replace('/\s+/', ' ', preg_replace('/\s*(?:\(V\)|\[V\])/i', '', (string)$v)));
 $teamKey = static fn($v) => strtolower($cleanTeam($v));
 
-$zone = new DateTimeZone('Asia/Singapore');
+$zone = new DateTimeZone('Asia/Jakarta');
 $todayStr = (new DateTimeImmutable('now', $zone))->format('Y-m-d');
 
 $selectedDate = trim((string)($_GET['date'] ?? $todayStr));
@@ -17,7 +17,9 @@ if (!preg_match('/^\d{4}-\d{2}-\d{2}$/D', $selectedDate) || !checkdate((int)subs
 
 $selectedLeague = trim((string)($_GET['league'] ?? ''));
 $searchTerm = trim((string)($_GET['search'] ?? ''));
-$mode = ($_GET['mode'] ?? 'ft') === 'ht' ? 'ht' : 'ft';
+$modeLabels = ['ft' => 'FT 0–0', 'ht' => 'HT 0–0', 'u15' => 'Under 1.5 FT', 'u05-2h' => 'Under 0.5 Babak Kedua'];
+$requestedMode = $_GET['mode'] ?? 'ft';
+$mode = is_string($requestedMode) && isset($modeLabels[$requestedMode]) ? $requestedMode : 'ft';
 $minZero = isset($_GET['min_zero']) && ctype_digit((string)$_GET['min_zero']) ? (int)$_GET['min_zero'] : 1;
 if (!in_array($minZero, [0, 1, 2, 3, 4, 5], true)) {
     $minZero = 1;
@@ -46,19 +48,46 @@ function zeroZeroOpenCsv(string $csvPath) {
     return false;
 }
 
-function zeroZeroDailyRecords(string $csvPath, string $mode, callable $teamKey): array {
+function zeroZeroKickoffWib(string $time, string $offset, DateTimeZone $zone): ?string {
+    if (!preg_match('/^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(?::\d{2})?(Z|[+-]\d{2}:\d{2})?$/D', $time, $parts)) {
+        return null;
+    }
+    if (empty($parts[1])) {
+        $time .= preg_match('/^[+-]\d{2}:\d{2}$/D', $offset) ? $offset : '+08:00';
+    }
+    try {
+        return (new DateTimeImmutable($time))->setTimezone($zone)->format('Y-m-d H:i:s');
+    } catch (Exception $e) {
+        return null;
+    }
+}
+
+function zeroZeroMatchesMode(string $mode, string $ftHome, string $ftAway, string $htHome, string $htAway): ?bool {
+    if (!ctype_digit($ftHome) || !ctype_digit($ftAway)) return null;
+    if (in_array($mode, ['ht', 'u05-2h'], true) && (!ctype_digit($htHome) || !ctype_digit($htAway))) return null;
+
+    return match ($mode) {
+        'ht' => (int)$htHome === 0 && (int)$htAway === 0,
+        'u15' => (int)$ftHome + (int)$ftAway <= 1,
+        'u05-2h' => (int)$ftHome < (int)$htHome || (int)$ftAway < (int)$htAway
+            ? null : (int)$ftHome === (int)$htHome && (int)$ftAway === (int)$htAway,
+        default => (int)$ftHome === 0 && (int)$ftAway === 0,
+    };
+}
+
+function zeroZeroHistory(string $csvPath, string $mode, callable $teamKey, DateTimeZone $zone, array $streakLeagues): array {
     if (!is_file($csvPath)) return [];
     $fh = zeroZeroOpenCsv($csvPath);
     if (!$fh) return [];
 
     clearstatcache(true, $csvPath);
-    $version = '1:' . $mode . ':' . filemtime($csvPath) . ':' . filesize($csvPath);
+    $version = '7:' . $mode . ':' . filemtime($csvPath) . ':' . filesize($csvPath);
     $cache = sys_get_temp_dir() . '/sabaraja-zz-records-' . md5($csvPath . '|' . $mode) . '.json';
     $stored = is_file($cache) ? json_decode((string)@file_get_contents($cache), true) : null;
     if (($stored['version'] ?? null) === $version && is_array($stored['records'] ?? null)) {
         flock($fh, LOCK_UN);
         fclose($fh);
-        return $stored['records'];
+        return $stored;
     }
 
     $header = fgetcsv($fh);
@@ -66,6 +95,7 @@ function zeroZeroDailyRecords(string $csvPath, string $mode, callable $teamKey):
     $header[0] = ltrim($header[0], "\xEF\xBB\xBF");
     $col = array_flip($header);
     $iTime = $col['match_time'] ?? null;
+    $iOffset = $col['source_utc_offset'] ?? null;
     $iHome = $col['home_team'] ?? null;
     $iAway = $col['away_team'] ?? null;
     $iLeague = $col['league'] ?? null;
@@ -82,29 +112,30 @@ function zeroZeroDailyRecords(string $csvPath, string $mode, callable $teamKey):
 
     $daily = [];
     $seen = [];
+    $leagueMatches = [];
     while (($row = fgetcsv($fh)) !== false) {
         if (count($row) !== $colCount) continue;
-        if ($mode === 'ht') {
-            if ($iFhHome === null || $iFhAway === null) break;
-            if ($row[$iFhHome] !== '0' || $row[$iFhAway] !== '0') continue;
-        } else {
-            if ($row[$iFtHome] !== '0' || $row[$iFtAway] !== '0') continue;
-        }
-        $matchTime = $row[$iTime];
-        $day = substr($matchTime, 0, 10);
-        if (strlen($day) !== 10 || $day[4] !== '-' || $day[7] !== '-') continue;
         $league = trim($row[$iLeague]);
         if ($league === '') continue;
+        $qualifies = zeroZeroMatchesMode($mode, $row[$iFtHome], $row[$iFtAway], $row[$iFhHome] ?? '', $row[$iFhAway] ?? '');
+        $trackStreak = isset($streakLeagues[$league]) && $qualifies !== null;
+        if (!$qualifies && !$trackStreak) continue;
+        $matchTime = zeroZeroKickoffWib($row[$iTime], $row[$iOffset] ?? '', $zone);
+        if ($matchTime === null) continue;
+        $day = substr($matchTime, 0, 10);
         $hk = $teamKey($row[$iHome]);
         $ak = $teamKey($row[$iAway]);
         if ($hk === '' || $ak === '') continue;
 
         $mid = $league . '|' . $matchTime . '|' . $hk . '|' . $ak;
-        if (isset($seen[$mid])) continue;
-        $seen[$mid] = true;
-
         $k1 = $league . '|' . $hk;
         $k2 = $league . '|' . $ak;
+        if ($trackStreak) {
+            $leagueMatches[$mid] = [$matchTime, (int)($row[$col['id'] ?? -1] ?? 0), $k1, $k2, $qualifies];
+        }
+        if (!$qualifies || isset($seen[$mid])) continue;
+        $seen[$mid] = true;
+
         $daily[$k1][$day] = ($daily[$k1][$day] ?? 0) + 1;
         $daily[$k2][$day] = ($daily[$k2][$day] ?? 0) + 1;
     }
@@ -129,19 +160,45 @@ function zeroZeroDailyRecords(string $csvPath, string $mode, callable $teamKey):
     }
     unset($daily);
 
-    if ($complete && $records) {
+    usort($leagueMatches, static fn($a, $b) => strcmp($a[0], $b[0]) ?: ($a[1] <=> $b[1]));
+    $streaks = [];
+    foreach ($leagueMatches as [$matchTime, $id, $home, $away, $qualifies]) {
+        $day = substr($matchTime, 0, 10);
+        foreach (array_unique([$home, $away]) as $team) {
+            $streak = $streaks[$team] ?? ['active' => 0, 'daily' => 0, 'best' => 0, 'best_date' => '', 'day' => ''];
+            if ($streak['day'] !== $day) $streak['daily'] = 0;
+            $streak['day'] = $day;
+            $streak['active'] = $qualifies ? $streak['active'] + 1 : 0;
+            $streak['daily'] = $qualifies ? $streak['daily'] + 1 : 0;
+            if ($streak['daily'] > 0 && $streak['daily'] >= $streak['best']) {
+                $streak['best'] = $streak['daily'];
+                $streak['best_date'] = $day;
+            }
+            $streaks[$team] = $streak;
+        }
+    }
+
+    $history = ['version' => $version, 'records' => $records, 'streaks' => $streaks];
+    if ($complete) {
         $tmp = tempnam(sys_get_temp_dir(), 'sabaraja-zz-rec-');
         if ($tmp !== false) {
-            $json = json_encode(['version' => $version, 'records' => $records], JSON_UNESCAPED_UNICODE);
+            $json = json_encode($history, JSON_UNESCAPED_UNICODE);
             if ($json === false || file_put_contents($tmp, $json, LOCK_EX) === false || !@rename($tmp, $cache)) {
                 @unlink($tmp);
             }
         }
     }
-    return $records;
+    return $history;
 }
 
-$dailyRecords = zeroZeroDailyRecords($csvPath, $mode, $teamKey);
+$streakLeagues = array_fill_keys([
+    'SABA CLUB FRIENDLY Virtual PES 21 - 15 Mins Play',
+    'SABA INTERNATIONAL FRIENDLY Virtual FC 24 - 16 Mins Play',
+    'SABA INTERNATIONAL FRIENDLY Virtual PES 21 - 20 Mins Play',
+], true);
+$history = zeroZeroHistory($csvPath, $mode, $teamKey, $zone, $streakLeagues);
+$dailyRecords = $history['records'] ?? [];
+$resultStreaks = $history['streaks'] ?? [];
 $fh = zeroZeroOpenCsv($csvPath);
 if (!$fh) {
     $error = 'File matches.csv tidak dapat dibaca.';
@@ -151,6 +208,7 @@ if (!$fh) {
         $header[0] = ltrim($header[0], "\xEF\xBB\xBF");
         $col = array_flip($header);
         $iTime = $col['match_time'] ?? null;
+        $iOffset = $col['source_utc_offset'] ?? null;
         $iHome = $col['home_team'] ?? null;
         $iAway = $col['away_team'] ?? null;
         $iLeague = $col['league'] ?? null;
@@ -165,16 +223,15 @@ if (!$fh) {
         } else {
             while (($row = fgetcsv($fh)) !== false) {
                 if (count($row) !== $colCount) continue;
-                $matchTime = $row[$iTime];
-                if (strncmp($matchTime, $selectedDate, 10) !== 0) continue;
+                $matchTime = zeroZeroKickoffWib($row[$iTime], $row[$iOffset] ?? '', $zone);
+                if ($matchTime === null || strncmp($matchTime, $selectedDate, 10) !== 0) continue;
 
                 $ftH = $row[$iFtHome];
                 $ftA = $row[$iFtAway];
-                if (!ctype_digit($ftH) || !ctype_digit($ftA)) continue;
-
                 $fhH = $iFhHome !== null ? $row[$iFhHome] : '';
                 $fhA = $iFhAway !== null ? $row[$iFhAway] : '';
-                if ($mode === 'ht' && (!ctype_digit($fhH) || !ctype_digit($fhA))) continue;
+                $isZero = zeroZeroMatchesMode($mode, $ftH, $ftA, $fhH, $fhA);
+                if ($isZero === null) continue;
 
                 $league = trim($row[$iLeague]);
                 if ($league === '') continue;
@@ -189,10 +246,6 @@ if (!$fh) {
                 $matchId = $league . '|' . $matchTime . '|' . strtolower($home) . '|' . strtolower($away);
                 if (isset($seenMatches[$matchId])) continue;
                 $seenMatches[$matchId] = true;
-
-                $isZero = $mode === 'ht'
-                    ? ((int)$fhH === 0 && (int)$fhA === 0)
-                    : ((int)$ftH === 0 && (int)$ftA === 0);
 
                 $totalMatches++;
                 if ($isZero) $totalZeroMatches++;
@@ -246,6 +299,7 @@ foreach ($teamStats as $k => &$st) {
         $st['record_max'] = $st['zero'];
         $st['record_date'] = $selectedDate;
     }
+    $st['record_rate'] = $st['record_max'] > 0 ? round(100 * $st['zero'] / $st['record_max'], 1) : null;
     if ($st['zero'] > 0) $teamsWithZero++;
     usort($st['zero_matches'], static fn($a, $b) => strcmp($b['time'], $a['time']));
 }
@@ -264,7 +318,7 @@ if (!empty($allRows) && $allRows[0]['zero'] > 0) {
 }
 
 usort($allRows, static function ($a, $b) {
-    return ($b['rate'] <=> $a['rate'])
+    return (($b['record_rate'] ?? -1) <=> ($a['record_rate'] ?? -1))
         ?: ($b['zero'] <=> $a['zero'])
         ?: ($b['played'] <=> $a['played'])
         ?: strcasecmp($a['team'], $b['team']);
@@ -279,7 +333,7 @@ $filteredRows = array_values(array_filter($allRows, static function ($row) use (
     return true;
 }));
 
-$modeLabel = $mode === 'ht' ? 'HT 0–0' : 'FT 0–0';
+$modeLabel = $modeLabels[$mode];
 $zeroRateAll = $totalMatches > 0 ? number_format(100 * $totalZeroMatches / $totalMatches, 1) . '%' : '—';
 ?>
 <style>
@@ -334,7 +388,7 @@ $zeroRateAll = $totalMatches > 0 ? number_format(100 * $totalZeroMatches / $tota
   <div class="zz-header">
     <div>
       <h2>Tim <?= $escape($modeLabel) ?> Harian</h2>
-      <p>Pantau berapa kali tiap tim bermain <?= $escape($modeLabel) ?> pada tanggal terpilih dari <code>matches.csv</code> (waktu UTC+8).</p>
+      <p>Pantau berapa kali tiap tim bermain <?= $escape($modeLabel) ?> pada tanggal terpilih dari <code>matches.csv</code> (kickoff WIB).</p>
     </div>
     <a class="zz-refresh-link" href="index.php?page=pattern">Perbarui data di Pola Pertandingan →</a>
   </div>
@@ -342,7 +396,7 @@ $zeroRateAll = $totalMatches > 0 ? number_format(100 * $totalZeroMatches / $tota
   <form class="zz-filter" method="get">
     <input type="hidden" name="page" value="zero-zero">
     <div class="zz-field">
-      <label for="zz-date">Tanggal (UTC+8)</label>
+      <label for="zz-date">Tanggal (WIB)</label>
       <input id="zz-date" name="date" type="date" value="<?= $escape($selectedDate) ?>">
     </div>
     <div class="zz-field">
@@ -359,14 +413,15 @@ $zeroRateAll = $totalMatches > 0 ? number_format(100 * $totalZeroMatches / $tota
       <input id="zz-search" name="search" type="search" value="<?= $escape($searchTerm) ?>" placeholder="Contoh: Real Madrid" autocomplete="off">
     </div>
     <div class="zz-field">
-      <label for="zz-mode">Jenis 0–0</label>
+      <label for="zz-mode">Jenis hasil</label>
       <select id="zz-mode" name="mode">
-        <option value="ft" <?= $mode === 'ft' ? 'selected' : '' ?>>FT 0–0</option>
-        <option value="ht" <?= $mode === 'ht' ? 'selected' : '' ?>>HT 0–0</option>
+        <?php foreach ($modeLabels as $value => $label): ?>
+          <option value="<?= $escape($value) ?>" <?= $mode === $value ? 'selected' : '' ?>><?= $escape($label) ?></option>
+        <?php endforeach; ?>
       </select>
     </div>
     <div class="zz-field">
-      <label for="zz-min">Minimal 0–0</label>
+      <label for="zz-min">Minimal hasil</label>
       <select id="zz-min" name="min_zero">
         <option value="0" <?= $minZero === 0 ? 'selected' : '' ?>>Semua (≥ 0×)</option>
         <option value="1" <?= $minZero === 1 ? 'selected' : '' ?>>≥ 1×</option>
@@ -389,7 +444,7 @@ $zeroRateAll = $totalMatches > 0 ? number_format(100 * $totalZeroMatches / $tota
       <div class="zz-card">
         <div class="zz-card-label">Pertandingan Selesai</div>
         <div class="zz-card-value"><?= number_format($totalMatches) ?></div>
-        <div class="zz-card-sub">Tanggal <?= $escape($selectedDate) ?> (UTC+8)</div>
+        <div class="zz-card-sub">Tanggal <?= $escape($selectedDate) ?> (WIB)</div>
       </div>
       <div class="zz-card">
         <div class="zz-card-label">Total Laga <?= $escape($modeLabel) ?></div>
@@ -431,7 +486,9 @@ $zeroRateAll = $totalMatches > 0 ? number_format(100 * $totalZeroMatches / $tota
               <th>Jumlah <?= $escape($modeLabel) ?></th>
               <th>Rekor 1 Hari</th>
               <th>Total Main</th>
-              <th>Persentase</th>
+              <th>% Rekor 1 Hari</th>
+              <th>Streak Aktif <?= $escape($modeLabel) ?></th>
+              <th>Rekor Harian <?= $escape($modeLabel) ?> (WIB)</th>
               <th>Rincian Laga <?= $escape($modeLabel) ?></th>
             </tr>
           </thead>
@@ -458,7 +515,23 @@ $zeroRateAll = $totalMatches > 0 ? number_format(100 * $totalZeroMatches / $tota
                   <?php endif; ?>
                 </td>
                 <td class="zz-num"><?= $row['played'] ?> laga</td>
-                <td class="zz-num"><?= number_format($row['rate'], 1) ?>%</td>
+                <td class="zz-num"><?= $row['record_rate'] === null ? '—' : number_format($row['record_rate'], 1) . '%' ?></td>
+                <td>
+                  <?php $resultStreak = $resultStreaks[$row['league'] . '|' . $teamKey($row['team'])] ?? null; ?>
+                  <?php if ($resultStreak !== null): ?>
+                    <div class="zz-record-val">Aktif <?= $resultStreak['active'] ?>×</div>
+                  <?php else: ?>
+                    <span style="color:#94a3b8">—</span>
+                  <?php endif; ?>
+                </td>
+                <td>
+                  <?php if (($resultStreak['best'] ?? 0) > 0): ?>
+                    <div class="zz-record-val"><?= $resultStreak['best'] ?>×</div>
+                    <div class="zz-record-date"><?= $escape($resultStreak['best_date']) ?></div>
+                  <?php else: ?>
+                    <span style="color:#94a3b8">—</span>
+                  <?php endif; ?>
+                </td>
                 <td>
                   <?php if (!$row['zero_matches']): ?>
                     <span style="color:#94a3b8">—</span>

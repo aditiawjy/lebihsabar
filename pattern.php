@@ -20,11 +20,12 @@
   <div class="results-brief">
     <p><span id="pattern-results-live-state" class="results-pill live-pill" role="status">Live…</span> <span id="pattern-results-api-state" class="results-pill" role="status">API memuat…</span> <span id="pattern-results-save-status" role="status" class="results-pill">▤ CSV menunggu</span> · Terakhir: <span id="pattern-results-last-updated">API belum tersedia</span></p>
   </div>
-  <div class="results-controls">
-    <label class="results-date-label">Tanggal <input id="pattern-results-date" type="date" value="<?= htmlspecialchars(date('Y-m-d'), ENT_QUOTES, 'UTF-8') ?>"></label>
+  <div class="results-controls results-main-controls">
+    <label class="results-date-label">Tanggal <input id="pattern-results-date" type="date" value="<?= htmlspecialchars((new DateTimeImmutable('now', new DateTimeZone('Asia/Jakarta')))->format('Y-m-d'), ENT_QUOTES, 'UTF-8') ?>"></label>
     <label class="results-team-search">Cari tim <input id="pattern-results-team-search" type="search" placeholder="Nama tim atau negara" autocomplete="off" aria-describedby="pattern-results-search-status"></label>
     <button id="pattern-results-refresh" type="button" class="results-primary" title="Ambil hasil terbaru untuk tanggal terpilih dan simpan otomatis ke matches.csv">Perbarui tanggal ini</button>
   </div>
+  <p id="pattern-league-notice" role="status" hidden></p>
   <details class="results-more">
     <summary>Filter lanjutan</summary>
     <div class="results-controls">
@@ -49,9 +50,9 @@
     <button id="pattern-results-save" type="button" disabled class="results-save-secondary" title="Hanya perlu jika penyimpanan otomatis gagal" aria-describedby="pattern-results-save-help">Simpan ulang ke CSV</button>
   </div>
   <div class="results-context">
-    <p class="results-timezone"><strong>Waktu pertandingan 2bcbet: UTC+8</strong> · 1 jam lebih cepat dari WIB. V-Soccer menggunakan WIB (UTC+7).</p>
+    <p class="results-timezone"><strong>Waktu pertandingan mengikuti zona di judul kartu.</strong> UTC+8 satu jam lebih cepat dari WIB.</p>
     <details class="results-legend"><summary>Informasi liga, sinkronisasi, dan istilah</summary>
-      <p>League 15, League 20, dan E-Football memakai hari kalender. League 16 dan Vietnam memakai sesi 12.00–00.45 hari berikutnya; sebelum 12.00 UTC+8 yang tampil adalah sesi sebelumnya.</p>
+      <p>League 15, League 20, dan E-Football memakai hari kalender WIB. League 16 dan Vietnam memakai sesi 12.00–00.45 hari berikutnya; sebelum 12.00 UTC+8 yang tampil adalah sesi sebelumnya.</p>
       <p id="pattern-results-save-help"><strong>Perbarui tanggal ini</strong> mengambil hasil dan langsung menyimpannya ke matches.csv. <strong>Perbarui kemarin + hari ini</strong> melakukan hal yang sama untuk semua liga dan V-Soccer. <strong>Simpan ulang</strong> hanya perlu jika penyimpanan otomatis gagal. Data yang sama dilewati.</p>
       <p><strong>HT</strong>: skor babak pertama. <strong>FT</strong>: skor akhir. <strong>U1.5</strong>: Under 1.5 (0–1 gol). <strong>O0.5</strong>: Over 0.5 (minimal 1 gol). <strong>H2H</strong>: riwayat pertemuan. <strong>API saja</strong>: tanpa pembaruan live.</p>
     </details>
@@ -102,4 +103,3 @@
 <script src="pattern-sync-history.js?v=<?= (int) filemtime(__DIR__.'/pattern-sync-history.js') ?>" defer></script>
 <script src="pattern-results.js?v=<?= (int) filemtime(__DIR__.'/pattern-results.js') ?>" defer></script>
 <script src="pattern-live.js?v=<?= (int) filemtime(__DIR__ . '/pattern-live.js') ?>" defer></script>
-

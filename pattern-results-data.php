@@ -32,6 +32,7 @@ $previousFile = $directory . '/msports-' . $previousDate . '.json';
 $period = patternResultsPeriod($date, ($_GET['period'] ?? '') === 'day' ? 'day' : $league);
 $periodStart = new DateTimeImmutable($period['periodStart']);
 $periodEnd = new DateTimeImmutable($period['periodEnd']);
+$displayZone = new DateTimeZone($period['timezone'] === 'WIB' ? 'Asia/Jakarta' : 'Asia/Singapore');
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     set_time_limit(90);
     if ($directory === '') {
@@ -95,7 +96,7 @@ foreach ($merged as $match) {
     $rows[] = [
         'h2h'=>$h2h,
         'league'=>trim((string)($match['event_name'] ?? '')),
-        'time'=>$time->format('c'),
+        'time'=>$time->setTimezone($displayZone)->format('c'),
         'home'=>trim(preg_replace('/\s*\(V\)/i', '', $match['home_name'] ?? '')),
         'away'=>trim(preg_replace('/\s*\(V\)/i', '', $match['away_name'] ?? '')),
         'status'=>($match['st_postponed'] ?? '') === 'Y' ? 'Ditunda' : ($finished ? 'Selesai' : 'Belum selesai'),
@@ -110,4 +111,4 @@ echo json_encode(array_merge($period, ['date'=>$date, 'league'=>$league, 'update
     'snapshotFilesAvailable'=>count($times), 'snapshotFilesExpected'=>2,
     'eventId'=>$leagues[$league], 'name'=>$extraNames[$league] ?? ('League ' . $league),
     'displayName'=>$extraLabels[$league] ?? ('League ' . $league), 'apiOnly'=>isset($extraNames[$league]), 'extraCard'=>isset($extraNames[$league]) && $league !== 'vietnam15',
-    'matches'=>$rows, 'saveMatches'=>$saveMatches, 'source'=>'2bcbet Results', 'timezone'=>'UTC+8']), JSON_UNESCAPED_UNICODE);
+    'matches'=>$rows, 'saveMatches'=>$saveMatches, 'source'=>'2bcbet Results']), JSON_UNESCAPED_UNICODE);

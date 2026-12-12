@@ -161,6 +161,11 @@
 #pattern-results-host .results-vietnam-card{margin-top:24px}
 #pattern-results-host .pattern-results-grid{align-items:start}
 @media(max-width:1200px){#pattern-results-host .pattern-results-grid{grid-template-columns:minmax(0,1fr)}}
+#pattern-results-host .results-main-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:12px}
+#pattern-results-host .results-main-controls :is(label,input,button){min-width:0;width:100%;box-sizing:border-box}
+#pattern-league-notice{border-inline-start:3px solid #d49625;padding:10px 14px;background:rgba(212,150,37,.1);overflow-wrap:anywhere}
+@media(min-width:760px) and (max-width:1200px){#pattern-results-host .pattern-results-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#pattern-results-host .results-main-controls{grid-template-columns:minmax(0,1fr);gap:8px}}
 #pattern-results-host .result-match-link{color:inherit;text-decoration:none;font-weight:500}
 #pattern-results-host .result-match-link:hover,#pattern-results-host .result-match-link:focus-visible{color:#1d4ed8;text-decoration:underline}
 #pattern-results-host .result-recent-meetings{margin:7px 0 0;padding:6px 0 0;border-top:1px solid #dbe5f1;text-align:left;white-space:normal;font-size:12px;line-height:1.55;color:#475569}
